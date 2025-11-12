@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<!-- Perfect! Flexbox અને CSS Grid modern layout systems છે — જે float/position કરતાં બહુ સરળ અને powerful છે.
+ચાલો એકदम easy અને visual રીતે સમજીએ, અને તમને copy-paste-ready demo આપી દઉં. 
+
+flex-direction: column; (vertical layout)
+
+justify-content: space-between; (check spacing)
+
+remove flex: 1 and give different flex-grow for each item → boxes will grow differently.
+
+flex-direction → Items કઈ direction માં હશે
+
+row (default → horizontally left to right)
+
+row-reverse
+
+column (vertically top to bottom)
+
+column-reverse
+
+
+justify-content → Main-axis (row અથવા column) પર alignment
+
+flex-start (default, left/top)
+
+flex-end (right/bottom)
+
+center
+
+space-between (equal gap, edges પર નહીં)
+
+space-around (equal gap, edges પર પણ gap)
+
+space-evenly (સૌ જગ્યાએ equal gap)
+
+
+align-items → Cross-axis પર alignment
+
+flex-start
+
+flex-end
+
+center
+
+stretch (default)
+
+baseline (text baseline મુજબ)
+
+
+flex-wrap → જો જગ્યા ના હોય તો items wrap થવું જોઈએ કે નહીં
+
+nowrap (default)
+
+wrap
+
+wrap-reverse
+
+
+(B) Item (Child) Properties
+
+flex-grow → કેટલું વધવું જોઈએ (space fill કરવા)
+
+flex-shrink → કેટલું સકુંચાવવું જોઈએ (જો જગ્યા ના હોય તો)
+
+flex-basis → Initial size (before space distribution)
+👉 Short-hand: flex: grow shrink basis;
+.item {
+  flex: 1; /* auto grow */
+}
+
+Flex Item Properties
+.item {
+  flex: 1;              /* grow equally */
+  flex-grow: 2;         /* કેટલો expand કરવો */
+  flex-shrink: 1;       /* કેટલો shrink કરવો */
+  flex-basis: 200px;    /* initial size */
+  align-self: center;   /* Individual alignment */
+}
+-->
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .flex-container {
+            display: flex;
+            /* 🔑 This makes it a flexbox */
+            flex-direction: row;
+            /* row | column */
+            justify-content: space-around;
+            /* center | space-between | space-evenly */
+            align-items: center;
+            /* center | flex-start | flex-end */
+            height: 200px;
+            background-color: #f0f0f0;
+            border: 2px solid #ccc;
+        }
+
+        .flex-item {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            font-size: 20px;
+            text-align: center;
+            border-radius: 8px;
+            flex: 1;
+            /* distribute space equally */
+            margin: 5px;
+        }
+
+        /* 
+        Flexbox માં items HTML માં જે order માં હોય એ પ્રમાણે દેખાય છે,
+પણ order વડે તમે visually order બદલી શકો છો. */
+        /* 2. flex-grow,
+        flex-shrink,
+        flex-basis 👉 એક line માં items કેવી રીતે space share કરે છે એ નક્કી કરે છે. flex-grow → available જગ્યા ભરવા કેટલું grow કરવું. flex-shrink → જગ્યા ઓછું હોય ત્યારે કેટલું shrink કરવું. flex-basis → item ની initial size. 
+         */
+
+        .container {
+            display: flex;
+            /* align-content: center;
+            align-items: center;
+            align-self: center; */
+            text-align: center;
+            /* flex-direction: column; */
+
+        }
+
+        .item1 {
+            order: 2;
+            flex: 1;
+            /* equally grow */
+            background: #007bff;
+            align-self: flex-end;
+            /*you want see use of align-self then set container flex-direction: column; જો એક container માં બધાને center કરવું છે,
+પણ એક ખાસ item ને અલગ રીતે align કરવું હોય:*/
+        }
+
+        .item2 {
+            order: 3;
+            flex: 2;
+            /* double space */
+            background: #00ff2a;
+        }
+
+        .item3 {
+            order: 1;
+            flex: 1;
+            background: #ff00bf;
+        }
+
+        /* Nested Flexbox 👉 Flexbox અંદર ફરીથી Flexbox બનાવી શકાય છે (sub-layouts માટે). */
+        .container1 {
+            display: flex;
+        }
+
+        .content1 {
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* Responsive Design with Flexbox 👉 Flexbox વડે responsive layouts સરળ બની જાય છે. Example – Auto wrap boxes: */
+        /* Screen મોટું હોય તો items row માં આવશે, નાનું થાય તો wrap થઈને next line માં જશે. */
+        .containerResponsive {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .itemResponsive {
+            flex: 1 1 200px;
+            /* Grow, shrink, minimum 200px */
+            margin: 10px;
+            background: lightblue;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Flexbox Demo</h1>
+
+    <div class="flex-container">
+        <div class="flex-item">Box 1</div>
+        <div class="flex-item">Box 2</div>
+        <div class="flex-item">Box 3</div>
+    </div>
+    <div class="container">
+        <div class="item1">Box 1</div>
+        <div class="item2">Box 2</div>
+        <div class="item3">Box 3</div>
+    </div>
+
+    <div class="container1">
+        <div class="sidebar">Sidebar</div>
+        <div class="content1">
+            <div class="top">Top</div>
+            <div class="bottom">Bottom</div>
+        </div>
+    </div>
+
+    <div class="containerResponsive">
+        <div class="itemResponsive">Box 1</div>
+        <div class="itemResponsive">Box 2</div>
+        <div class="itemResponsive">Box 3</div>
+        <div class="itemResponsive">Box 4</div>
+        <div class="itemResponsive">Box 5</div>
+        <div class="itemResponsive">Box 6</div>
+        <div class="itemResponsive">Box 7</div>
+        <div class="itemResponsive">Box 8</div>
+        <div class="itemResponsive">Box 9</div>
+        <div class="itemResponsive">Box 10</div>
+        <div class="itemResponsive">Box 11</div>
+        <div class="itemResponsive">Box 12</div>
+        <div class="itemResponsive">Box 13</div>
+    </div>
+</body>
+
+</html>

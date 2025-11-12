@@ -1,0 +1,230 @@
+<!-- all in one page 
+ 
+આ example માં:
+
+Grid વડે main layout (header, sidebar, main-content, footer)
+
+Flexbox વડે card layout (responsive)
+
+Positioning (absolute, sticky, fixed)
+
+Hover effects & transitions
+
+Z-index example
+
+Media queries (responsive)
+
+Extra CSS properties (overflow, box-sizing, object-fit વગેરે)
+
+સમજાવો – Step by Step
+
+✅ Grid Layout → page નું skeleton બનાવ્યું
+✅ Flexbox → cards ને responsive row માં arrange કર્યા
+✅ Positioning → sidebar માં absolute box + header sticky
+✅ Z-index → header always ઉપર રહે
+✅ Overflow → card માં text / image cutoff control
+✅ Object-fit → image crop કરી fit
+✅ Hover + Transition → smooth effect
+✅ Media Query → small screen માં sidebar નીચે જઇ જાય
+✅ Animation → absolute box continuously blink કરે છે
+
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hybrid Grid + Flex Learning Demo</title>
+  <style>
+    /* -------- GLOBAL RESET -------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box; /* ✅ box-sizing demo */
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+      background: #f7f7f7;
+    }
+
+    /* -------- GRID LAYOUT -------- */
+    .layout {
+      display: grid;
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      grid-template-columns: 250px 1fr;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+    }
+
+    header {
+      grid-area: header;
+      background: #007bff;
+      color: white;
+      padding: 15px;
+      position: sticky; /* ✅ Sticky header */
+      top: 0;
+      z-index: 10;
+    }
+
+    aside {
+      grid-area: sidebar;
+      background: #343a40;
+      color: white;
+      padding: 20px;
+      position: relative; /* parent for absolute */
+    }
+
+    main {
+      grid-area: main;
+      padding: 20px;
+      background: white;
+    }
+
+    footer {
+      grid-area: footer;
+      background: #007bff;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* -------- ABSOLUTE BOX -------- */
+    .absolute-box {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: yellow;
+      padding: 5px;
+      font-size: 12px;
+    }
+
+    /* -------- FLEXBOX CARDS -------- */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: space-around;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      width: 250px;
+      overflow: hidden; /* ✅ overflow demo */
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease; /* ✅ transition demo */
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover; /* ✅ object-fit demo */
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    /* -------- BUTTON DEMO -------- */
+    .btn {
+      display: inline-block;
+      background: #007bff;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    /* -------- RESPONSIVE (MEDIA QUERY) -------- */
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-areas:
+          "header"
+          "main"
+          "sidebar"
+          "footer";
+        grid-template-columns: 1fr;
+      }
+      aside {
+        order: 2;
+      }
+    }
+
+    /* -------- ANIMATION DEMO -------- */
+    @keyframes blink {
+      0%, 100% { background: yellow; }
+      50% { background: orange; }
+    }
+    .absolute-box {
+      animation: blink 1s infinite;
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+  <header>
+    <h1>Hybrid Layout Demo</h1>
+  </header>
+
+  <aside>
+    <h3>Sidebar Menu</h3>
+    <ul>
+      <li>Home</li>
+      <li>About</li>
+      <li>Contact</li>
+    </ul>
+    <div class="absolute-box">I'm Absolute!</div>
+  </aside>
+
+  <main>
+    <h2>Our Cards</h2>
+    <div class="card-container">
+      <div class="card">
+        <img src="https://picsum.photos/300/150?1" alt="Image 1">
+        <div class="card-content">
+          <h3>Card 1</h3>
+          <p>This is an example card using Flexbox.</p>
+          <a href="#" class="btn">Read More</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/300/150?2" alt="Image 2">
+        <div class="card-content">
+          <h3>Card 2</h3>
+          <p>Hover to see shadow & transition effect.</p>
+          <a href="#" class="btn">Read More</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/300/150?3" alt="Image 3">
+        <div class="card-content">
+          <h3>Card 3</h3>
+          <p>Resize window to test responsive grid.</p>
+          <a href="#" class="btn">Read More</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 My Learning Page</p>
+  </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Basics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <h1 class="text-center text-primary">Hello Bootstrap</h1>
+    <button class="btn btn-success">Click Me</button>
+
+    <!-- Bootstrap JS CDN -->
+    👉 Bootstrap ના interactive components (Modal, Dropdown, Collapse, Navbar toggle) માટે JavaScript જરૂરી છે.
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <br><br>
+    <h2>⚡ Bootstrap Basics:</h2>
+
+    <h2>1. Typography</h2>
+    <h1 class="text-danger">Heading 1</h1>
+
+    text-center → Center alignment.
+    text-primary → Bootstrap નો blue color.
+
+    <p class="text-muted">This is a muted paragraph</p>
+    text-muted → લાઇટ ગ્રે color નો text.
+
+    <h2>2. Buttons</h2>
+    <button class="btn btn-primary">Primary</button>
+    <button class="btn btn-success">Success</button>
+    <button class="btn btn-danger">Danger</button>
+
+    👉 Bootstrap ની btn class + color variation (success = green, danger = red, primary = blue).
+
+    <h2>3. Grid System (Responsive Layout)</h2>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 bg-primary text-white">Column 1</div>
+            <div class="col-md-4 bg-success text-white">Column 2</div>
+            <div class="col-md-4 bg-danger text-white">Column 3</div>
+            <div class="col-md-2 bg-danger text-white">Column 3</div>
+            <div class="col-md-2 bg-danger text-white">Column 3</div>
+            <div class="col-md-2 bg-danger text-white">Column 3</div>
+            <div class="col-md-2 bg-danger text-white">Column 3</div>
+        </div>
+    </div>
+    <br><br>
+    container → Responsive width maintain કરે.
+
+    row → Flexbox row બનાવે.
+
+    col-md-4 → 12 columnsમાંથી 4 ભાગ લે (3 columns side by side on medium+ screens).
+
+    bg-primary/bg-success/bg-danger → Background colors.
+
+    text-white → Text white color.
+
+    👉 Responsive rule → md = medium screen (≥768px). Mobile પર columns vertically stack થશે.
+    <br><br>
+    <h2>4. Navbar</h2>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">MySite</a>
+            <button class="btn btn-outline-light">Login</button>
+        </div>
+    </nav>
+    <br>
+    navbar → Ready-made navigation bar.
+
+    navbar-expand-lg → Large screen પર expand, mobile પર collapse.
+
+    navbar-dark bg-dark → Dark background સાથે white text.
+
+    navbar-brand → Site નો logo/title.
+    <br><br>
+    <hr>
+
+    <a href="CSS Frameworks (Bootstrap Basics).html">This is a link to CSS Frameworks (Bootstrap Basics)</a>
+    <h2> style of bootstrap just to see and learn how to arrange stucture and flow bootstap style css.css file in this
+        project</h2>
+
+
+    <h3> ✅ Advantages of Bootstrap:
+
+        Ready-made responsive design
+
+        Fast development
+
+        Mobile-first approach
+
+        Large community support</h3>
+    <br><br>
+    <hr>
+
+
+    <h2>Bootstrap basically 4 pillars પર ચાલે છે:</h2>
+
+    1️⃣ Layout → Grid System
+
+    Bootstrap નો સૌથી powerful feature એટલે grid system.
+    👉 Web page ને 12 columns માં divide કરે છે.
+
+    Example: <div class="container">
+        <div class="row">
+            <div class="col-6 bg-primary text-white">50% Width</div>
+            <div class="col-6 bg-success text-white">50% Width</div>
+        </div>
+    </div>
+
+    col-6 → 12 માંથી 6 લે છે (અટલે 50%).
+
+    Responsive breakpoints:
+
+    col-sm-* → ≥576px
+
+    col-md-* → ≥768px
+
+    col-lg-* → ≥992px
+
+    col-xl-* → ≥1200px
+
+    <br>
+    👉 Example: col-md-4 → medium screen થી 4 columns, mobile પર full width.
+
+    2️⃣ Components (Ready-made UI parts)
+
+    Bootstrapમાં ઘણી built-in components મળે છે:
+    ✔️ Alerts
+
+    <div class="alert alert-warning">This is a warning alert!</div>
+
+
+    ✔️ Cards
+
+    <div class="card" style="width: 18rem;">
+        <img src="image.jpg" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">Some text inside card.</p>
+            <a href="#" class="btn btn-primary">Go</a>
+        </div>
+    </div>
+
+    <br>
+    ✔️ Modal (Popup)
+
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModal">Open Modal</button>
+
+    <div class="modal fade" id="myModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5>Title</h5>
+                </div>
+                <div class="modal-body">Hello, this is modal!</div>
+                <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button></div>
+            </div>
+        </div>
+    </div>
+
+    <br><br>
+    Utilities (Quick helpers)
+
+    👉 CSS લખવાનું ટાળવા માટે ready-made classes મળે છે:
+
+    Spacing (margin/padding) → m-3, p-2, mt-4, px-5
+
+    Text alignment → text-start, text-center, text-end
+
+    Colors → bg-primary, text-danger, border-success
+
+    Display → d-block, d-inline, d-flex, d-none
+
+    Flexbox utilities → d-flex, justify-content-center, align-items-center
+
+    Example:
+
+    <div class="d-flex justify-content-between align-items-center bg-light p-3">
+        <span>Left</span>
+        <span>Right</span>
+    </div>
+
+    4️⃣ JavaScript plugins (Interactive features)
+
+    Bootstrap પાસે ઘણા built-in JS powered features છે:
+
+    Dropdowns
+
+    Collapsible Navbar
+
+    Carousel (Slider)
+
+    Tooltips & Popovers
+
+    Modal (Popup)
+
+    👉 બધા માટે તું માત્ર data-bs-* attributes નાખી દે, JavaScript auto handle કરે છે.
+
+    Summary for You
+
+    Grid System → Layout design (12 columns system).
+
+    Components → Alerts, Cards, Navbar, Modal, etc.
+
+    Utilities → Quick classes (margin, padding, colors, flex).
+
+    JS Plugins → Dropdown, Modal, Carousel, Tooltip.
+
+    <br>
+    <br>
+
+
+    <h2>Bootstrap 5 માં મોટાભાગે features 3 category માં પડે છે:</h2>
+    <br>
+    <h3>1️⃣ Layout (Structure + Responsive Design)</h3>
+
+    <p class="p-3"><strong> → container, container-fluid (fixed width vs full width).</strong>
+        <br>
+        Grid System → responsive 12-column layout.
+        <br>
+        Breakpoints → sm, md, lg, xl, xxl.
+        <br>
+        Flex utilities → d-flex, justify-content-*, align-items-*.
+        <br>
+        Spacing → margin & padding classes (m-3, p-2, mt-4).
+    </p>
+
+    <h3>2️⃣ Components (Ready-made UI parts)</h3>
+    <p class="p-3"> 👉 ઘણા important features છે, Demo માં બધાં મૂકવા મુશ્કેલ, પણ main list:
+        <br>
+        Navbar
+        <br>
+        Dropdowns
+        <br>
+        Collapse / Accordion (FAQ style open/close)
+        <br>
+        Offcanvas (side panel menu)
+        <br>
+        Carousel (slider)
+        <br>
+        Modal (popup)
+        <br>
+        Toast (small notification box)
+        <br>
+        Badge (small count indicator: 🔔 5)
+        <br>
+        Breadcrumb (navigation path: Home > Products > Item)
+        <br>
+        Progress bar
+        <br>
+        Pagination (next/prev pages links)
+        <br>
+        List group (menu/list style items)
+        <br>
+        Tables (styled tables)
+        <br>
+        Forms (input, select, textarea, validation)
+    </p>
+
+    <h3>3️⃣ Utilities (Quick CSS helpers)</h3>
+    <p class="p-3"><strong>👉 Ready-made classes જે custom CSS લખવાનો time બચાવે:</strong>
+        <br>
+        Colors → bg-primary, text-danger
+        <br>
+        Text utilities → text-center, fw-bold, fst-italic, text-uppercase
+        <br>
+        Border utilities → border, border-0, rounded, rounded-circle
+        <br>
+        Shadow → shadow, shadow-lg
+        <br>
+        Display → d-none, d-inline, d-block, d-flex
+        <br>
+        Position → position-relative, position-absolute, fixed-top, sticky-bottom
+        <br>
+        Sizing → w-25, h-100, mw-100
+
+    </p>
+
+</body>
+
+</html>

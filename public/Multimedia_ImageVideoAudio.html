@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image, Video, and Audio in HTML</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        img,
+        video,
+        audio {
+            display: block;
+            margin: 20px 0;
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- more info: https://www.w3schools.com/html/html_media.asp 
+    https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video
+    https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio
+    https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure
+    https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe
+    https://www.w3schools.com/tags/tag_iframe.asp
+    https://www.w3schools.com/tags/tag_figcaption.asp
+    https://www.w3schools.com/tags/tag_source.asp
+    https://www.w3schools.com/tags/tag_track.asp
+    https://www.w3schools.com/tags/tag_figcaption.asp
+    https://www.w3schools.com/tags/tag_picture.asp
+    https://www.w3schools.com/tags/tag_map.asp
+    https://www.w3schools.com/tags/tag_area.asp
+    https://www.w3schools.com/tags/att_global_class.asp
+    https://www.w3schools.com/tags/att_global_id.asp 
+    -->
+    <!-- 
+    required knowledge to learn before this topic:
+
+    MDN Web Docs: The Mozilla Developer Network (MDN) provides comprehensive documentation on HTML, including detailed information on the <video>, <audio>, and <img> elements. You can find tutorials, examples, and reference materials on their website: https://developer.mozilla.org/
+    W3Schools: W3Schools offers interactive tutorials and examples for HTML, CSS, and JavaScript. They have dedicated sections for working with media elements, including videos, audio, and images. You can access their resources at: https://www.w3schools.com/
+    Codecademy: Codecademy is an online learning platform that offers interactive coding courses. They have courses specifically focused on HTML, CSS, and JavaScript, including modules on working with media elements. You can find their courses at: https://www.codecademy.com/
+    Udemy: Udemy is an online learning platform that offers a wide range of courses on various topics, including web development. You can find courses specifically focused on HTML, CSS, and JavaScript, including courses that cover media elements. You can explore their courses at: https://www.udemy.com/
+    YouTube: YouTube has a vast collection of video tutorials and courses on web development topics, including HTML, CSS, and JavaScript. You can search for specific topics like "HTML video tutorial" or "HTML audio tutorial" to find relevant videos. Some popular channels for web development tutorials include Traversy Media, The Net Ninja, and freeCodeCamp.
+    Books: There are several books available on web development that cover HTML, CSS, and JavaScript in detail. Some popular books include "HTML and CSS: Design and Build Websites" by Jon Duckett, "JavaScript & jQuery: Interactive Front-End Web Development" by Jon Duckett, and "Eloquent JavaScript: A Modern Introduction to Programming" by Marijn Haverbeke.
+
+
+    Responsive Media: Learn how to make media elements responsive and adapt to different screen sizes and devices. This
+    involves using CSS media queries and techniques like aspect ratio preservation and lazy loading.
+    
+    HTML5 Video and Audio Attributes: Explore the various attributes and options available for the <video> and <audio>
+            elements. These include controls, autoplay, loop, muted, preload, and more.
+       
+            Multiple Source Formats: Learn how to provide multiple source formats for videos and audio to ensure better
+            browser compatibility. You can use the
+            <source> element within the <video> or <audio> element to specify different formats.
+           
+                Video and Audio Playback Controls: Customize the playback controls for videos and audio using CSS
+                    and JavaScript. You can add custom buttons, overlays, or create a custom player interface.
+        
+                    Video and Audio Subtitles and Captions: Learn how to add subtitles, captions, and transcripts to
+                    videos and audio to improve accessibility and user experience. This can be done using the
+                    <track> element or external services like WebVTT.
+               
+                    Video and Audio Streaming: Explore techniques for streaming videos and audio instead of downloading
+                    the entire file. This can be done using technologies like HLS (HTTP Live Streaming) or DASH (Dynamic
+                    Adaptive Streaming over HTTP).
+             
+                    HTML5 Canvas and Video Manipulation: Learn how to manipulate and manipulate video and audio using
+                    HTML5 canvas and JavaScript. This can include techniques like video effects, image processing, and
+                    audio synthesis.
+             
+                    Audio and Video APIs: Explore the HTML5 Audio and Video APIs, which allow you to control and
+                    interact with audio and video elements programmatically using JavaScript. This can include features
+                    like seeking, playback control, volume control, and more. -->
+
+    <h1>Image, Video, and Audio in HTML BASIC ONLY</h1>
+    <img src="uploads/banner_nbanner11 (1).png" alt="Sample Image">
+
+
+
+    <video controls width="250" height="200" muted>
+        <source src="Downloads/flower.webm" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <video controls width="250" height="200" muted
+        poster="https://peach.blender.org/wp-content/uploads/title_anouncement.jpg?x11217">
+        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+            type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <audio controls>
+        <source src="Downloads/t-rex-roar.mp3" type="audio/mpeg">
+        Your browser does not support the audio tag.
+    </audio>
+
+    <br>
+    <!-- without controls and autoplay - its not show play button but audio will play automatically -->
+    <!-- 
+    Attributes to Remember
+
+    autoplay → page load થતા જ play થાય
+
+    loop → repeat થાય
+
+    muted → અવાજ બંધ રહેશે
+
+    poster → video load થાય એ પહેલાં image બતાવવા -->
+
+    <audio src="Downloads/Collision8-Bit (1).ogg" autoplay>
+        Your browser does not support the audio tag.
+    </audio>
+    <a href="Downloads/Collision8-Bit (1).ogg" download="Downloads/Collision8-Bit (1).ogg">Download OGG
+        audio</a>.
+    <br>
+    <audio controls>
+        <source src="Downloads/alien_hit (1).wav" type="audio/wav" />
+    </audio>
+    <a href="Downloads/alien_hit (1).wav" download="Downloads/alien_hit (1).wav">Download WAV audio</a>.
+    <br>
+
+    <!-- use to embed an image with caption -->
+    <figure>
+        <img src="uploads/banner_nbanner11 (1).png" alt="Nature" width="300">
+        <figcaption>Beautiful Nature Scene</figcaption>
+    </figure>
+    <br>
+    <!-- use to embed a video with caption -->
+    <figure>
+        <figcaption>Watch the video:</figcaption>
+        <video controls width="250" height="200" muted>
+            <source src="Downloads/flower.webm" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <a href="Downloads/flower.webm"> Download video </a>
+    </figure>
+    <!-- use to embed an audio with caption -->
+    <figure>
+        <figcaption>Listen to the T-Rex:</figcaption>
+        <audio controls src="Downloads/t-rex-roar.mp3"></audio>
+        <a href="Downloads/t-rex-roar.mp3"> Download audio </a>
+    </figure>
+
+
+
+    <!-- બીજી Website અથવા Video ને પેજમાં Embed કરવા માટે. -->
+    <h2>Embedding an External Website using iframe</h2>
+    <iframe src="https://www.wikipedia.org" width="600" height="400"></iframe>
+    <br>
+    <h2>Embedding a YouTube Video using iframe</h2>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/nLnp0tpZ0ok" frameborder="0" allowfullscreen>
+    </iframe>
+
+    <p>This page demonstrates how to embed images, videos, and audio in an HTML document using basic
+        HTML tags.</p>
+    <!-- https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4 -->
+
+    <!-- this is more advanced way to add multiple source for video and audio for better browser compatibility and also provide download links for users to download the media files if they want to. -->
+    <!-- this code embeds an video player with playback controls and provides download links as a fallback option if the video player fails to load or play the video files. -->
+    <!-- here this code execute first webm file because its first source and if browser not support webm then it play mp4 file and if both not supported then it show download links -->
+
+    <video controls width="250" height="200" muted>
+        <source src="Downloads/flower.webm" type="video/webm" />
+        <source src="Downloads/flower.mp4" type="video/mp4" />
+        Download the
+        <a href="Downloads/flower.webm">WEBM</a>
+        or
+        <a href="Downloads/flower.mp4">MP4</a>
+        video.
+    </video>
+
+    <video width="620" controls
+        poster="https://upload.wikimedia.org/wikipedia/commons/e/e8/Elephants_Dream_s5_both.jpg">
+        <source src="https://archive.org/download/ElephantsDream/ed_hd.avi" type="video/avi" />
+        <source src="https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4" type="video/mp4" />
+
+        Sorry, your browser doesn't support embedded videos, but don't worry, you can
+        <a href="https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4" download="ed_1024_512kb.mp4">
+            download the MP4
+        </a>
+        and watch it with your favorite video player!
+    </video>
+
+    <!-- this code embeds an audio player with playback controls and provides download links as a fallback option if the audio player fails to load or play the audio files. -->
+    <!-- here this code execute first mp3 file because its first source and if browser not support mp3 then it play ogg file and if both not supported then it show download links -->
+    <audio controls>
+        <source src="Downloads/week7-bounce (1).mp3" type="audio/mpeg" />
+        <source src="Downloads/jump (1).ogg" type="audio/ogg" />
+        <p>
+            Download <a href="Downloads/week7-bounce (1).mp3" download="Downloads/week7-bounce (1).mp3">MP3</a> or
+            <a href="Downloads/jump (1).ogg" download="Downloads/jump (1).ogg">OGG</a> audio.
+        </p>
+    </audio>
+    <!-- here some code in js file that handle download of audio files securely from server: because direct linking to Downloads folder is not secure -->
+
+    <a href="/audio/Collision8-Bit (1).ogg" download="Downloads/Collision8-Bit (1).ogg">Download OGG
+        audio</a>.
+    <a href="/audio/alien_hit (1).wav" download="Downloads/alien_hit (1).wav">Download WAV audio</a>.
+
+    <a href="index.html">Back to Home</a>
+</body>
+
+</html>

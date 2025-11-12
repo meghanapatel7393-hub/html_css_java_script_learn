@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Complex Advanced Demo</title>
+    <style>
+        /* 5. Nested Grid 👉 એક grid item અંદર ફરીથી grid બનાવી શકાય છે. .item {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+        } */
+        body {
+            margin: 0;
+            /* default margin remove કરો */
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            /* grid-template-columns: repeat(3, minmax(200px, 1fr)); */
+            /*Responsive design માટે columns/rows ની minimum અને maximum size define કરી શકાય. દરેક column → ઓછામાં ઓછું 200px, વધારેમાં વધારે auto-adjust (1fr).*/
+            /* grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); Container માં જેટલા columns fit થાય તેટલા બનાવશે. */
+            grid-template-rows: 80px 1fr 60px;
+            grid-template-areas:
+                "header header"
+                "sidebar content"
+                "footer footer";
+            gap: 10px;
+
+            /* justify-items: center; */
+            /* દરેક item horizontally center */
+            /* align-items: center; */
+            /* દરેક item vertically center */
+            height: 100vh;
+            /* ✅ full screen height લે (viewport height).*/
+            /*wihtout set this container ની height auto છે, એટલે container height માત્ર content જેટલી રહે છે → એટલે 1fr એટલો જ થાય છે જેટલો content છે.*/
+        }
+
+        .header {
+            grid-area: header;
+            background: lightblue;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .sidebar {
+            grid-area: sidebar;
+            background: lightgreen;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .content {
+            grid-area: content;
+            background: lightpink;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer {
+            grid-area: footer;
+            background: lightgray;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>આજે આપણે advanced features શીખીશું, જેથી complex responsive layouts બનાવવી easy થાય.</h2>
+    <div class="container">
+        <div class="header">Header</div>
+        <div class="sidebar">Sidebar</div>
+        <div class="content">Content</div>
+        <div class="footer">Footer</div>
+    </div>
+
+
+</body>
+
+</html>

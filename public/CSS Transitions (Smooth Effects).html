@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+
+
+<head>
+    <style>
+        .btn {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            /* transition: background-color 0.5s ease; */
+            transition: all 2s ease-in-out;
+        }
+
+        /* Hover કરતાં color instant ના બદલીને smoothly બદલાશે. */
+        .btn:hover {
+            background-color: red;
+        }
+
+        /* Multiple Properties Transition - Hover કરતાં box મોટું થશે અને color પણ બદલાશે – બધું smoothly. */
+        .box {
+            width: 100px;
+            height: 100px;
+            background: green;
+            transition: width 1s ease, height 1s ease, background 1s ease;
+        }
+
+        .box:hover {
+            width: 200px;
+            height: 200px;
+            background: orange;
+        }
+
+        .boxnew {
+            width: 100px;
+            height: 100px;
+            background: green;
+            transition: width 1s ease, height 1s ease, background 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .boxnew:hover {
+            width: 200px;
+            height: 200px;
+            background: orange;
+        }
+
+        /* another demo create button like div - reset all default styles of button and add custom styles for button */
+
+        button.boxbest {
+            all: unset;
+            /* બધી ડિફોલ્ટ સ્ટાઇલ રીસેટ */
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            cursor: pointer;
+
+            /* તમારી કસ્ટમ સ્ટાઇલ */
+            width: 100px;
+            height: 100px;
+            background: green;
+            color: white;
+            font-size: 16px;
+            transition: width 1s ease, height 1s ease, background 1s ease;
+            border-radius: 8px;
+            /* વૈકલ્પિક */
+        }
+
+        button.boxbest:hover {
+            width: 200px;
+            height: 200px;
+            background: orange;
+        }
+
+        /* ફોકસ રિંગ કસ્ટમાઇઝ કરો (Accessibility માટે રાખવું જરૂરી) */
+        button.boxbest:focus {
+            outline: 3px solid #fff;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p>1. Transition શું છે?
+
+        CSS transition એ એક property માં value બદલાય ત્યારે smooth effect આપે છે.
+
+        Example: Hover કરતા background color smoothly change થવું.
+
+        2. Syntax
+        selector {
+        transition: property duration timing-function delay;
+        }
+
+
+        property → કઈ CSS property change થવી જોઈએ (e.g. color, background, width).
+
+        duration → કેટલો સમય લેવો (e.g. 2s, 500ms).
+
+        timing-function → effect કેવી રીતે ચાલશે (linear, ease, ease-in, ease-out).
+
+        delay → transition શરૂ થવામાં કેટલો સમય wait કરવો.
+
+
+        5. Timing Functions
+
+        linear → constant speed
+
+        ease → slow → fast → slow
+
+        ease-in → start slow → then fast
+
+        ease-out → start fast → then slow
+
+        ease-in-out → slow → fast → slow (both sides smooth)
+
+        -- transition: all 2s ease-in-out;
+
+        6. Practical Uses
+
+        ✅ Buttons hover effects
+        ✅ Image zoom-in hover પર
+        ✅ Navbar links smooth highlight
+        ✅ Cards hover animations
+
+    </p>
+
+    <!-- મુખ્ય તફાવત – <button> vs <div>
+            મુદ્દો <button class="box">
+                <div class="box">
+                    મૂળ હેતુ ઈન્ટરેક્ટિવ એલિમેન્ટ – ક્લિક કરવા માટે બનાવવામાં આવ્યું છે (ફોર્મ સબમિટ, એક્શન કોલ,
+                    વગેરે). કન્ટેનર – લેઆઉટ અથવા કન્ટેન્ટ ગોઠવવા માટે ઉપયોગ થાય છે. ક્લિક માટે ખાસ નથી બનાવાયેલ.
+                    ડિફોલ્ટ વર્તન કીબોર્ડ દ્વારા ફોકસ થાય છે (Tab દબાવતા સિલેક્ટ થાય છે), Space/Enter દબાવતા "ક્લિક"
+                    થાય છે. ફોકસ થતું નથી, ક્લિકેબલ બનાવવા માટે onclick અથવા role="button" ઉમેરવું પડે.
+                    બ્રાઉઝર સ્ટાઇલ બ્રાઉઝર ડિફોલ્ટ બોર્ડર, પેડિંગ, અને ફોકસ હાઇલાઇટ આપે છે (button જેવી દેખાય છે).
+                    કોઈ સ્પેશિયલ ડિઝાઇન નથી, સિમ્પલ બ્લોક લેવલ બોક્સ.
+                    એક્સેસિબિલિટી (Accessibility) સ્ક્રીન રીડર માટે સ્વચાલિત રીતે "બટન" તરીકે વાંચાય છે. સ્ક્રીન
+                    રીડર માટે માત્ર "ડિવ" કહેવાય છે, બટન તરીકે સમજવા માટે role="button" અને tabindex="0" લગાવવું
+                    પડે.
+                    ફોર્મ સપોર્ટ ફોર્મમાં મૂકો તો ડિફોલ્ટ રીતે સબમિટ કરે છે (type="submit"). ફોર્મમાં કોઈ અસર નથી.
+                    સેમેન્ટિક અર્થ સ્પષ્ટ – યુઝરને ખબર પડે છે કે આ ક્લિક કરવા માટે છે. કોઈ અર્થ નથી બતાવતું કે આ
+                    ક્લિક કરવા માટે છે, માત્ર ડિઝાઇન છે.
+
+        ✅ ક્યારે <button> વાપરવું:
+
+                        જ્યારે તમારે ક્લિક એક્શન કરાવવું હોય – ઉદાહરણ તરીકે: સબમિટ, નેક્સ્ટ, પ્લે/પોઝ.
+
+                        જ્યારે એક્સેસિબિલિટી મહત્વની હોય (સ્ક્રીન રીડર સપોર્ટ, કીબોર્ડ યુઝર્સ).
+
+                        જ્યારે તમારે ફોર્મ હેન્ડલિંગ કરવું હોય.
+
+        ✅ ક્યારે <div> વાપરવું:
+
+                            જ્યારે તમારે માત્ર લેઆઉટ અથવા સ્ટાઇલિંગ માટે બોક્સ બનાવવું હોય.
+
+                            ક્લિક/ઇન્ટરેક્ટિવિટી જરૂરી ન હોય.
+
+                            સામાન્ય કન્ટેન્ટ બતાવવું હોય (text, image, section).
+
+        🎯 ફીચર્સ અને ફાયદા
+                    <button> ના ફાયદા
+
+                                બિલ્ટ-ઇન ફોકસ, કીબોર્ડ નૅવિગેશન.
+
+                                ડિફોલ્ટ એક્શન (submit/reset) સપોર્ટ કરે છે.
+
+                                એક્સેસિબિલિટી ફ્રેન્ડલી છે.
+
+                    <button> ના ગેરફાયદા
+
+                                    બ્રાઉઝર ડિફોલ્ટ સ્ટાઇલ બદલવી પડે છે (CSS રીસેટ જરૂરી).
+
+                                    જો માત્ર ડિઝાઇન માટે વાપરો તો બિનજરૂરી એક્સેસિબિલિટી ઓવરહેડ થાય છે.
+
+                    <div> ના ફાયદા
+
+                                    સંપૂર્ણ કસ્ટમાઇઝેશન – કોઈ ડિફોલ્ટ સ્ટાઇલ નથી.
+
+                                    માત્ર લેઆઉટ માટે હળવો (lightweight).
+
+                    <div> ના ગેરફાયદા
+
+                                    એક્સેસિબિલિટી ઓટોમેટિક નથી (role, tabindex એડ કરવું પડે).
+
+                                    કીબોર્ડ યુઝર્સ માટે ક્લિકેબલ નહીં બને ત્યાં સુધી JS લગાવો નહીં.
+
+                    🎨 તમારા કેસમાં
+
+                                    તમારા CSS ટ્રાન્ઝિશન માટે બન્ને કામ કરે છે — પરંતુ જો તમે ઈન્ટરેક્ટિવ
+                                    એલિમેન્ટ બતાવવા માંગો છો (Hover → Click → Action), તો <button> યોગ્ય છે.
+                                        જો તમે ફક્ત ડિઝાઇનમાં બોક્સ બતાવવા માંગો છો અને કોઈ ક્લિક એક્શન નથી,
+                                        તો <div> શ્રેષ્ઠ છે. -->
+
+    <button class="btn">Hover Me</button>
+    <button class="box">Hover Me</button>
+    <div class="box">Hover Me</div>
+
+    <p> અહીં ડેમો બનાવ્યું છે જેમાં બટન અને ડિવ બન્ને છે. બટન ક્લિક પર એલર્ટ આપશે (કોઈ વધારાનું કોડ લખ્યા વગર) જ્યારે
+        ડિવ માટે આપણે જાતે ક્લિક હેન્ડલર અને એક્સેસિબિલિટી ઉમેરવું પડશે. </p>
+
+
+    <p> સમજૂતી
+
+        બટન:
+
+        બ્રાઉઝર પોતે કીબોર્ડ/માઉસ ઈન્ટરેકશન હેન્ડલ કરે છે.
+
+        કોઈ વધારાનો કોડ વિના Space/Enter થી કામ કરે છે.
+
+        ડિવ:
+
+        અમે role="button" આપ્યું છે જેથી સ્ક્રીન રીડર તેને બટન માને.
+
+        tabindex="0" આપ્યું જેથી કીબોર્ડ થી ફોકસ થઇ શકે.
+
+        onkeypress લગાવ્યો જેથી Enter/Space દબાવવાથી click() ટ્રિગર થાય.</p>
+
+    <h2>Button Example</h2>
+    <!-- બટન માટે કંઈ ખાસ JS લખવાની જરૂર નથી -->
+    <button class="boxnew" onclick="alert('Button Clicked!')">Click Me</button>
+
+    <h2>Div Example</h2>
+    <!-- ડિવ માટે JS + એક્સેસિબિલિટી ઉમેરવી પડશે -->
+    <div class="boxnew" role="button" tabindex="0" onclick="alert('Div Clicked!')"
+        onkeypress="if(event.key==='Enter' || event.key===' '){this.click();}">
+        Click Me
+    </div>
+
+    <p><b>નોંધ:</b> ડિવને ક્લિકેબલ બનાવવા માટે role="button", tabindex="0" અને કીબોર્ડ સપોર્ટ ઉમેરવું પડ્યું છે.</p>
+
+    <br><br>
+
+    <h2>Custom Button Styled Like Div</h2>
+    <p> આપણે button ની બ્રાઉઝર ડિફોલ્ટ સ્ટાઇલ (બોર્ડર, પેડિંગ, ફોકસ સ્ટાઇલ) દૂર કરીને તેને એકદમ કસ્ટમ બનાવી શકીએ છીએ,
+        જેથી
+        તે
+    <div> જેવો દેખાય પરંતુ તેની બધી સુવિધાઓ (accessibility, keyboard support) ચાલુ રહે.</p>
+
+
+        <h2>Custom Styled Button</h2>
+        <button class="boxbest" onclick="alert('Button Clicked!')">
+            Click Me
+        </button>
+
+        <h2>Normal Div</h2>
+        <div class="boxnew" role="button" tabindex="0" onclick="alert('Div Clicked!')"
+            onkeypress="if(event.key==='Enter' || event.key===' '){this.click();}">
+            Click Me
+        </div>
+
+        <p><b>ફર્ક જુઓ:</b> હવે બટન પણ ડિવ જેવું જ દેખાય છે પરંતુ ફોકસ, કીબોર્ડ એક્સેસ, સ્ક્રીન રીડર સપોર્ટ બધું આપોઆપ
+            મળે છે.</p>
+
+
+</body>
+
+</html>

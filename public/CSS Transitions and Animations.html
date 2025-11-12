@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Transitions & Animations</title>
+    <style>
+        .card {
+            width: 200px;
+            height: 120px;
+            background: lightcoral;
+            text-align: center;
+            line-height: 120px;
+            color: white;
+            font-size: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s ease, background 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.1) rotate(5deg);
+            background: darkred;
+        }
+
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 5px red;
+            }
+
+            50% {
+                box-shadow: 0 0 20px yellow;
+            }
+
+            100% {
+                box-shadow: 0 0 5px red;
+            }
+        }
+
+        .glow-btn {
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes move {
+            0% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(100px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .ball {
+            width: 50px;
+            height: 50px;
+            background: orange;
+            border-radius: 50%;
+            animation: move 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>CSS Transitions & Animations</h1>
+
+    <div class="card">Hover Me</div>
+    <br><br>
+    <button class="glow-btn">Glowing Button</button>
+    <div class="ball"></div>
+    <h3>1. CSS Transitions
+
+        👉 Transition એટલે કોઈ property બદલાય ત્યારે તેને smoothly બદલવી.
+        <br>
+        .box {
+        width: 100px;
+        height: 100px;
+        background: tomato;
+        transition: all 0.5s ease; /* property duration timing-function */
+        }
+        <br>
+        .box:hover {
+        width: 200px;
+        background: seagreen;
+        }
+        <br>
+        🔹 Mouse hover કરતાં box smoothly resize + color change થશે.<br>
+    </h3>
+
+    <br><br>
+    <h3>2. Transition Properties
+        <br>
+        transition-property → કઈ property change કરવી (e.g., color, width, all)
+        <br>
+        transition-duration → કેટલો સમય (e.g., 0.3s, 1s)
+        <br>
+        transition-timing-function → speed curve (ease, linear, ease-in, ease-out, ease-in-out)
+        <br>
+        transition-delay → કેટલો સમય પછી શરૂ કરવું
+        <br><br>
+        Example:
+        <br>
+        button {
+        background: blue;
+        color: white;
+        padding: 10px 20px;
+        transition: background 0.3s ease-in-out, transform 0.2s;
+        }
+        <br>
+        button:hover {
+        background: darkblue;
+        transform: scale(1.1);
+        }<br>
+    </h3><br><br>
+
+    <h2>3. CSS Animations (Keyframes)
+        <br>
+        👉 Animation માટે @keyframes rule use થાય છે.
+        <br>
+        @keyframes move {
+        0% { transform: translateX(0); }
+        50% { transform: translateX(100px); }
+        100% { transform: translateX(0); }
+        }
+        <br><br>
+        .ball {
+        width: 50px;
+        height: 50px;
+        background: orange;
+        border-radius: 50%;
+        animation: move 2s infinite ease-in-out;
+        }
+        <br><br>
+
+        🔹 Ball left-to-right infinite loop કરશે.<br>
+    </h2><br><br>
+
+    <h3><br>4. Animation Properties
+        <br>
+        animation-name → keyframe નું નામ
+        <br>
+        animation-duration → સમય
+        <br>
+        animation-timing-function → speed curve
+        <br>
+        animation-delay → delay
+        <br>
+        animation-iteration-count → કેટલા વખત (e.g., 1, 3, infinite)
+        <br>
+        animation-direction → normal, reverse, alternate
+        <br>
+        animation-fill-mode → forwards, backwards, both
+        <br><br>
+        Example:
+        <br>
+        @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+        }
+        <br>
+        .text {
+        opacity: 0;
+        animation: fadeIn 2s forwards;
+        }
+
+        <br>
+        🔹 Text gradually fade-in થશે.<br>
+    </h3><br><br>
+
+</body>
+
+</html>

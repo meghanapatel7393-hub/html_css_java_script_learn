@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Grid + Flexbox</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 200px 1fr; /* sidebar + main */
+      grid-template-rows: 60px 1fr 50px; /* header + content + footer */
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      height: 100vh;
+    }
+
+    header {
+      grid-area: header;
+      background: #007bff;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    nav {
+      display: flex;
+      gap: 15px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    aside {
+      grid-area: sidebar;
+      background: #f4f4f4;
+      padding: 20px;
+      border-right: 2px solid #ddd;
+    }
+
+    main {
+      grid-area: main;
+      padding: 20px;
+      background: #fff;
+    }
+
+    footer {
+      grid-area: footer;
+      background: #333;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Flexbox inside main content */
+    .cards {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: #28a745;
+      color: white;
+      padding: 20px;
+      flex: 1 1 calc(33.33% - 20px);
+      min-width: 150px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    /* 📱 Responsive Changes */
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-columns: 1fr; /* single column layout */
+        grid-template-rows: 60px auto 1fr 50px;
+        grid-template-areas:
+          "header"
+          "sidebar"
+          "main"
+          "footer";
+        height: auto;
+      }
+
+      aside {
+        border-right: none;
+        border-bottom: 2px solid #ddd;
+      }
+
+      .cards {
+        flex-direction: column;
+      }
+
+      .card {
+        flex: 1 1 100%; /* full width on small screen */
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header>
+      <h2>My Website</h2>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <aside>
+      <h3>Sidebar</h3>
+      <ul>
+        <li>Menu 1</li>
+        <li>Menu 2</li>
+        <li>Menu 3</li>
+      </ul>
+    </aside>
+
+    <main>
+      <h2>Main Content</h2>
+      <div class="cards">
+        <div class="card">Box 1</div>
+        <div class="card">Box 2</div>
+        <div class="card">Box 3</div>
+        <div class="card">Box 4</div>
+      </div>
+    </main>
+
+    <footer>
+      &copy; 2025 My Website - All Rights Reserved
+    </footer>
+  </div>
+</body>
+</html>

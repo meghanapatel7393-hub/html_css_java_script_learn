@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid + Box-Sizing Demo</title>
+
+
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+
+            box-sizing: border-box;
+        }
+
+        /* Global reset: always use */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+
+        /* use above method boder box global here just test how its work so we can toggle between two states below testing  */
+
+        /* Default state: content-box */
+
+        /* 🔄 Toggle Effect - overrides global box-sizing */
+
+        /* !important=CSS rule ને highest priority આપવી. સામાન્ય રીતે browser CSS rules એ specificity order માં ચાલે છે (inline style > class > element selectors). પણ જો તમે !important લખો છો → એ rule override કરશે કોઈપણ બીજા style ને,
+        even inline style પણ (except another !important with higher specificity). .box {
+            box-sizing: content-box;
+        }
+
+        .box {
+            box-sizing: border-box !important;
+             આ જીતશે 
+        } 
+             
+        !important એ CSS ને "no matter what, આ જ rule લગાડ" એવું કહે છે → એટલે global box-sizing override થાય છે.
+        */
+
+        .no-border-box * {
+            box-sizing: content-box !important;
+        }
+
+        .with-border-box * {
+            box-sizing: border-box !important;
+        }
+
+        /* .no-border-box * {
+            box-sizing: content-box;
+        }
+
+        /* Applied state: border-box 
+        .with-border-box * {
+            box-sizing: border-box;
+        }
+
+        */
+        .toggle-btn {
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 15px;
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+            border: 5px solid #ccc;
+        }
+
+        /* 🔵 Equal 3-column Grid (repeat) */
+        .container2 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border: 5px solid #aaa;
+            margin-top: 20px;
+        }
+
+
+        .container3 {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            /* 3 columns */
+            grid-template-rows: auto auto;
+            /* 2 rows */
+            gap: 10px;
+        }
+
+        /*
+        એક જ Item Multiple વખત મુકવું શક્ય છે?
+        ❌ Directly નહિ!
+એક જ DOM element (HTML node) → એક જ વખત layout માં render થાય છે.
+
+જો તમે grid-template-areas માં એક નામ બે વખત આપો તો પણ
+એ તે જ એક element ને એટલી જગ્યા occupy કરાવશે (merge થાય છે).
+એટલે visually મોટું થશે, duplicate નહિ થાય.
+        
+        Custom Placement તમે manually item ક્યાં મૂકવું તે કહી શકો છો: .item1 {
+            grid-column: 1 / 3;
+            /* Start col 1, end col 3 (span 2 columns) 
+            grid-row: 1;
+            /* Row 1 
+        }
+
+        અથવા named areas ઉપયોગ કરી શકો: .container {
+            grid-template-areas:
+                "header header header"
+                "sidebar main main"
+                "footer footer footer";
+        }
+
+        .header {
+            grid-area: header;
+        }
+
+        .sidebar {
+            grid-area: sidebar;
+        } */
+
+        /* grid-template-columns: 1fr 2fr 1fr;
+        ઉપયોગ કરો ત્યારે box-sizing: border-box;
+        scroll problem solve કરવા માટે જરૂરી નથી. પરંતુ box-sizing: border-box;
+        કેમ Recommended છે? ભલે અહીં scroll માટે જરૂરી ન હોય,
+        પણ layout predictable રાખવા માટે સારી practice છે. ઉદાહરણ: જો તમે પછીથી .container1 ને width: 500px;
+
+        આપો અને padding: 20px પણ રાખો content-box (default): box actual width=500+20+20=540px border-box: box exact 500px રહેશે (padding અંદર adjust થશે) એટલે border-box રાખવાથી design consistent રહે છે.
+         */
+        /* .container1 {
+            display: grid;
+          
+            grid-template-columns: 50% 2fr 1fr;
+            grid-template-rows: auto;
+            grid-template-areas: "item1 item1 item1"
+                "item4 item4 item5"
+                "item6 item6 item2"
+                "item7 item3 item3"
+                "item8 item8 item8";
+            gap: 15px;
+            padding: 15px;
+            margin: 15px;
+
+            background-color: #e0e0e0;
+            overflow: auto;
+        } */
+
+        /* 🟠 Complex Grid with Named Areas */
+        .container1 {
+            display: grid;
+            /* box-sizing: border-box;  if don't want manualy then use better way as globaly*/
+            /* best practice */
+            grid-template-columns: 50% 2fr 1fr;
+            /* grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); no changes but its not useful because its create dynamic columns and we have required fix 3 columns as per define grid-area  */
+            grid-template-rows: auto;
+            /*આ line optional છે કારણ કે auto default છે (પણ readability માટે રાખવું fine છે).*/
+            /* auto-fit => જેટલી columns fit થાય એટલી બનાવો
+         minmax(250px, 1fr) => minimum width 250px, max full available space */
+            grid-template-areas:
+                "item1 item1 item1"
+                "item4 item4 item5"
+                "item6 item6 item2"
+                "item7 item3 item8";
+            gap: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            background-color: #e0e0e0;
+            border: 5px solid #888;
+            overflow: auto;
+        }
+
+        /* Either use grid-template-areas OR auto-fit columns,
+        but not both at the same time (unless columns count fixed હોય).
+         */
+        .container4 {
+            display: grid;
+            /* Responsive columns: min 250px, auto-fit as many columns as possible */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+            /* grid-template-areas optional છે અહીં, કારણ કે columns dynamic છે 
+     જો use કરો તો fixed columns રાખો (1fr 1fr 1fr) */
+
+            gap: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            background-color: #e0e0e0;
+            border: 5px solid #888;
+            overflow: auto;
+            /* optional, mostly for large content */
+        }
+
+        .container4 .item:nth-child(even) {
+            grid-column: span 2;
+            /* 2 columns occupy કરશે */
+            background-color: #2196F3;
+            /* just for visibility */
+        }
+
+        /* 🧩 Grid Items */
+        .item,
+        .item1,
+        .item2,
+        .item3,
+        .item4,
+        .item5,
+        .item6,
+        .item7,
+        .item8 {
+            padding: 20px;
+            color: white;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+
+
+        .item1 {
+            grid-area: item1;
+            background-color: #4CAF50;
+        }
+
+        .item2 {
+            grid-area: item2;
+            background-color: #2196F3;
+        }
+
+        .item3 {
+            grid-area: item3;
+            background-color: #f44336;
+        }
+
+        .item4 {
+            grid-area: item4;
+            background-color: #ff9800;
+        }
+
+        .item5 {
+            grid-area: item5;
+            background-color: #9c27b0;
+        }
+
+        .item6 {
+            grid-area: item6;
+            background-color: #607d8b;
+        }
+
+        .item7 {
+            grid-area: item7;
+            background-color: #2ea9e7;
+        }
+
+        .item8 {
+            grid-area: item8;
+            background-color: #ff5722;
+        }
+
+        /* જો hover વગર પણ continuously animation જોઈએ */
+        .item1 {
+            background-color: #4CAF50;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* જો hover વગર પણ continuously animation જોઈએ */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .item {
+            background-color: #4CAF50;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body class="no-border-box">
+    <button class="toggle-btn" onclick="toggleBoxSizing()">🔄 Toggle box-sizing</button>
+
+    <h1>CSS Grid + box-sizing Demo</h1>
+    <p>Click button to switch between <b>content-box</b> (default) and <b>border-box</b> mode.</p>
+
+    <p>Grid કામ કરે છે:
+
+        Container space ને rows અને columns માં divide કરે છે
+
+        Items auto-place થાય છે અથવા manually grid-row / grid-column / grid-area વડે મુકાય છે
+
+        Fractions (fr) responsive layout માટે best છે</p>
+
+    <h1>CSS Grid Learning Page</h1>
+    <div class="container">
+        <div class="item">Item 1</div>
+        <div class="item">Item 2</div>
+        <div class="item">Item 3</div>
+        <div class="item">Item 4</div>
+        <div class="item">Item 5</div>
+        <div class="item">Item 6</div>
+    </div>
+
+    <div class="container3">
+        <div>Item 1</div> <!-- Row 1, Col 1 -->
+        <div>Item 2</div> <!-- Row 1, Col 2 -->
+        <div>Item 3</div> <!-- Row 1, Col 3 -->
+        <div>Item 4</div> <!-- Row 2, Col 1 -->
+        ...
+    </div>
+    <div class="container2">
+        <div class="item">Item 1</div>
+        <div class="item">Item 2</div>
+        <div class="item">Item 3</div>
+        <div class="item">Item 4</div>
+        <div class="item">Item 5</div>
+        <div class="item">Item 6</div>
+    </div>
+
+    <div class="container1">
+        <div class="item1">Item A</div>
+        <div class="item2">Item B</div>
+        <div class="item3">Item C</div>
+        <div class="item4">Item D</div>
+        <div class="item5">Item E</div>
+        <div class="item6">Item F</div>
+        <div class="item7">Item G</div>
+        <div class="item8">Item H</div>
+
+    </div>
+
+    <div class="container4">
+        <div class="item">Item A</div>
+        <div class="item">Item B</div>
+        <div class="item">Item C</div>
+        <div class="item">Item D</div>
+        <div class="item">Item E</div>
+        <div class="item">Item F</div>
+        <div class="item">Item G</div>
+        <div class="item">Item H</div>
+        
+    </div>
+
+
+    <script>
+        function toggleBoxSizing() {
+            const body = document.body;
+            body.classList.toggle('with-border-box');
+            body.classList.toggle('no-border-box');
+        }
+    </script>
+
+</body>
+
+</html>

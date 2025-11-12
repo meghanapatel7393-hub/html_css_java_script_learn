@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  /* nothing good in this code just see what is modular way of coding */
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hybrid Demo – Modular Version</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/focus-trap@6/dist/focus-trap.umd.js" defer></script>
+  <script src="moduler_script.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <header>
+      <div class="left">
+        <button id="btnHamb" class="btn-hamb" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle menu">
+          <span class="hamb"><span class="top"></span><span class="mid"></span><span class="bot"></span></span>
+        </button>
+        <h1>My Site</h1>
+      </div>
+      <div class="right">
+        <button id="themeBtn" aria-pressed="false" title="Toggle theme">🌓</button>
+      </div>
+    </header>
+
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" id="sidebarDesktop">
+      <div class="brand">Brand</div>
+      <nav id="desktopNav">
+        <a href="#" class="active">Dashboard</a>
+        <button class="submenu-toggle" aria-controls="panel-1">Projects <span class="chev">▶</span></button>
+        <div id="panel-1" class="submenu-panel">
+          <a href="#">Project A</a>
+          <a href="#">Project B</a>
+        </div>
+        <button class="submenu-toggle" aria-controls="panel-2">Team <span class="chev">▶</span></button>
+        <div id="panel-2" class="submenu-panel">
+          <a href="#">Members</a>
+          <a href="#">Roles</a>
+        </div>
+        <a href="#">Settings</a>
+      </nav>
+    </aside>
+
+    <!-- Mobile Sidebar -->
+    <aside id="sidebar" class="sidebar-off" role="dialog" aria-label="Mobile menu">
+      <div class="sidebar-header">
+        <div class="brand">Brand</div>
+        <button id="btnClose" class="close-mobile" aria-label="Close menu">✕</button>
+      </div>
+      <nav id="mobileNav"></nav>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <main>
+      <h2>Flex Cards</h2>
+      <div class="card-container" id="cards"></div>
+    </main>
+
+    <footer>© 2025 Modular Demo</footer>
+  </div>
+</body>
+</html>

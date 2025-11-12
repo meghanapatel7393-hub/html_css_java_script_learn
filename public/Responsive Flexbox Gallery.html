@@ -1,0 +1,154 @@
+/*
+✅ Flexbox parent container
+✅ Responsive wrapping
+✅ Gap (spacing)
+✅ Hover effect
+✅ Media queries (mobile માટે column layout)
+
+Parent (.gallery) → display: flex + flex-wrap: wrap
+➡️ Children line break કરશે જો જગ્યા પૂરી થઈ જાય.
+
+🔹 justify-content: center
+➡️ Gallery center માં આવે છે.
+
+🔹 gap: 15px
+➡️ Cards વચ્ચે equal space મળે છે.
+
+🔹 card width: calc(33.33% - 20px)
+➡️ 3 cards per row રાખવા માટે percentage + gap adjust કરે છે.
+
+🔹 Media Queries
+➡️ Screen નાના થાય ત્યારે 2 cards per row (50%)
+➡️ Mobile પર single card per row (100%)
+
+🔹 Hover Effect
+➡️ Mouse card પર આવે ત્યારે shadow + little move up animation
+
+🔹 Media Queries
+➡️ Screen નાના થાય ત્યારે 2 cards per row (50%)
+➡️ Mobile પર single card per row (100%)
+
+Portfolio gallery
+
+Product listing
+
+Image albums
+
+Blog cards
+*/
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Flexbox Gallery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fafafa;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 20px;
+      background: #007bff;
+      color: white;
+      margin: 0;
+    }
+
+    /* Parent Container */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap; /* responsive wrapping */
+      justify-content: center; /* center alignment */
+      gap: 15px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Individual Cards */
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      width: calc(33.33% - 20px); /* 3 cards per row (minus gap) */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+      text-align: center;
+    }
+
+    /* Hover Effect */
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    /* Responsive for Mobile */
+    @media (max-width: 900px) {
+      .card {
+        width: calc(50% - 15px); /* 2 cards per row */
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        width: 100%; /* 1 card per row */
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h1>📸 Flexbox Responsive Gallery</h1>
+
+<div class="gallery">
+  <div class="card">
+    <img src="https://picsum.photos/400/200?random=1" alt="Image 1">
+    <div class="card-content">Image 1</div>
+  </div>
+
+  <div class="card">
+    <img src="https://picsum.photos/400/200?random=2" alt="Image 2">
+    <div class="card-content">Image 2</div>
+  </div>
+
+  <div class="card">
+    <img src="https://picsum.photos/400/200?random=3" alt="Image 3">
+    <div class="card-content">Image 3</div>
+  </div>
+
+  <div class="card">
+    <img src="https://picsum.photos/400/200?random=4" alt="Image 4">
+    <div class="card-content">Image 4</div>
+  </div>
+
+  <div class="card">
+    <img src="https://picsum.photos/400/200?random=5" alt="Image 5">
+    <div class="card-content">Image 5</div>
+  </div>
+
+  <div class="card">
+    <img src="https://picsum.photos/400/200?random=6" alt="Image 6">
+    <div class="card-content">Image 6</div>
+  </div>
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>

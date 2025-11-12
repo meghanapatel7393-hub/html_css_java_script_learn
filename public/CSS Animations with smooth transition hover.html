@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animation + Hover Fixed Demo Proper and Best practice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f7f7f7;
+        }
+
+        h2 {
+            margin-top: 30px;
+            color: #333;
+        }
+
+        /* 1. Loading Spinner */
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 6px solid #ddd;
+            border-top: 6px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+        }
+
+        .spinner:hover {
+            border-top-color: #e74c3c;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* 2. Animated Banner */
+        .banner-wrapper {
+            display: inline-block;
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .banner-wrapper:hover {
+            transform: translateY(-10px);
+        }
+
+        .banner {
+            background: linear-gradient(to right, #ff7b00, #ffda77);
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            animation: slideIn 2s ease-out forwards;
+            display: inline-block;
+        }
+
+        /* if we write directly this way without use of wrapper its not work due to animation will not work directly on banner with tansform hover
+          .banner:hover {
+      transform: translateY(-10px); /* slight hover bounce 
+    } */
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* 3. Text Blink */
+        .blink {
+            animation: blinkText 1s step-start infinite;
+            color: red;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .blink:hover {
+            color: orange;
+        }
+
+        @keyframes blinkText {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* 4. Moving Icons */
+        .timing-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .move-icon-wrapper {
+            display: inline-block;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .move-icon-wrapper:hover {
+            transform: scale(1.3);
+        }
+
+        /* hover scale applied here */
+        .move-icon-inner {
+            display: inline-block;
+            font-size: 30px;
+            animation: moveIcon 2s infinite alternate;
+            position: relative;
+        }
+
+        .linear {
+            animation-timing-function: linear;
+            color: red;
+        }
+
+        .ease-in {
+            animation-timing-function: ease-in;
+            color: blue;
+        }
+
+        .ease-out {
+            animation-timing-function: ease-out;
+            color: green;
+        }
+
+        .ease-in-out {
+            animation-timing-function: ease-in-out;
+            color: orange;
+        }
+
+        @keyframes moveIcon {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(100px);
+            }
+        }
+
+        /* 5. Attention Grabber Button */
+        .pulse-btn-wrapper {
+            display: inline-block;
+            transition: transform 0.3s;
+            margin-top: 20px;
+        }
+
+        .pulse-btn-wrapper:hover {
+            transform: scale(1.2);
+        }
+
+        .pulse-btn-inner {
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            animation: pulse 1.2s infinite ease-in-out;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+
+        .pulse-btn-wrapper:hover .pulse-btn-inner {
+            background: #01f737;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎯 CSS Animation + Hover Fixed Demo</h1>
+    <h2><b>Always separate animation transforms and hover transforms using wrapper or pseudo-element.
+            <br>
+            Conclusion
+            <br>
+            Why this Demo is better: Animation and hover effects do not conflict, hover transition works perfectly.
+            <br>
+            Why Demo 1 is breaks: Single element → animation transform overrides hover transform → transition fails.
+            <br>
+            Professional recommendation: Always use Wrapper + Inner Element approach when combining hover + animation
+            with transform.
+        </b></h2>
+    <p>Now Work both
+        Key Fixes - NEED to create Wrapper + Inner Element Approach
+
+        Wrapper + Inner Element Approach:
+
+        Animation (translate, pulse) → inner element
+
+        Hover transform (scale, translateY) → wrapper element
+
+        Transitions added on wrapper: Smooth hover effect
+
+        Timing-functions visible: Linear, ease-in, ease-out, ease-in-out movement works
+
+        Hover color changes: Works via inner element (like blink text / pulse button background)</p>
+
+    <h2>1. Loading Spinner</h2>
+    <div class="spinner"></div>
+
+    <h2>2. Animated Banner</h2>
+    <div class="banner-wrapper">
+        <div class="banner">🔥 Big Sale – Limited Time Only!</div>
+    </div>
+
+    <h2>3. Text Blink</h2>
+    <p>This is <span class="blink">Important!</span> Read carefully.</p>
+
+    <h2>4. Moving Icons with Timing Functions</h2>
+    <div class="timing-icons">
+        <div class="move-icon-wrapper">
+            <div class="move-icon-inner linear">👉 Linear</div>
+        </div>
+        <div class="move-icon-wrapper">
+            <div class="move-icon-inner ease-in">👉 Ease-in</div>
+        </div>
+        <div class="move-icon-wrapper">
+            <div class="move-icon-inner ease-out">👉 Ease-out</div>
+        </div>
+        <div class="move-icon-wrapper">
+            <div class="move-icon-inner ease-in-out">👉 Ease-in-out</div>
+        </div>
+    </div>
+
+    <h2>5. Attention Grabber Button</h2>
+    <div class="pulse-btn-wrapper">
+        <button class="pulse-btn-inner">Click Me</button>
+    </div>
+
+</body>
+
+</html>

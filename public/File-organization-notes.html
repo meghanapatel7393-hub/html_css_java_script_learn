@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>File Organization — Notes & Live Demo</title>
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #0b1220;
+            --muted: #9aa4b2;
+            --accent: #06b6d4;
+            --glass: rgba(255, 255, 255, 0.03)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            margin: 0;
+            background: linear-gradient(180deg, #071125 0%, #071e2a 100%);
+            color: #e6eef6;
+            line-height: 1.45
+        }
+
+        header {
+            padding: 24px;
+            display: flex;
+            gap: 16px;
+            align-items: center
+        }
+
+        header h1 {
+            font-size: 20px;
+            margin: 0
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 18px auto;
+            padding: 18px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 18px
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6)
+        }
+
+        /* sidebar */
+        .sidebar h2 {
+            font-size: 14px;
+            margin: 0 0 12px 0;
+            color: var(--accent)
+        }
+
+        .toc {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .toc button {
+            background: transparent;
+            border: 0;
+            color: var(--muted);
+            text-align: left;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer
+        }
+
+        .toc button:hover {
+            color: #fff;
+            background: var(--glass)
+        }
+
+        /* main content */
+        .note-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .note-title h3 {
+            margin: 0
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 6px
+        }
+
+        pre {
+            background: #07121a;
+            padding: 12px;
+            border-radius: 8px;
+            overflow: auto;
+            margin: 12px 0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;
+            font-size: 13px
+        }
+
+        code {
+            color: #b9f2ff
+        }
+
+        .example {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .panel {
+            background: rgba(202, 95, 95, 0.02);
+            padding: 12px;
+            border-radius: 8px
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 8px 10px;
+            border-radius: 8px;
+            color: var(--muted);
+            cursor: pointer
+        }
+
+        .btn:hover {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.12)
+        }
+
+        .live-demo {
+            height: 260px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            overflow: hidden
+        }
+
+        textarea {
+            width: 100%;
+            height: 160px;
+            border-radius: 8px;
+            padding: 10px;
+            background: #061123;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            color: #e6eef6;
+            font-family: ui-monospace, monospace
+        }
+
+        .explain {
+            margin-top: 12px;
+            color: var(--muted)
+        }
+
+        .collapse {
+            background: transparent;
+            border: 0;
+            color: var(--accent);
+            cursor: pointer
+        }
+
+        /* responsive */
+        @media (max-width:980px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .example {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="wrap">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><rect rx='8' width='36' height='36' fill='%2306b6d4'/></svg>"
+            alt="logo"
+            style="width:44px;height:44px;border-radius:8px;filter:drop-shadow(0 6px 12px rgba(3,8,20,0.6))" />
+        <div>
+            <h1>File Organization — Notes & Live Demo</h1>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">Interactive HTML page to learn how to organise
+                CSS & project files — with demos and copyable code.</div>
+        </div>
+    </header>
+
+    <template id="default-html">
+        <!doctype html>
+        <html>
+
+        <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <title>Demo</title>
+            <style>
+                body {
+                    font-family: system-ui;
+                    padding: 20px
+                }
+
+                .box {
+                    padding: 20px;
+                    border-radius: 8px;
+                    background: #f1f5f9;
+                    color: #0f1724
+                }
+            </style>
+        </head>
+
+        <body>
+            <h1>Hello — Demo</h1>
+            <div class="box">This area uses style.css and responsive.css</div>
+        </body>
+
+        </html>
+    </template>
+
+
+    <!-- <main> (element) = HTML5 માં એક special tag છે, જેનાથી webpage નો મુખ્ય content define થાય છે. -->
+    <main class="wrap grid">
+        <aside class="card sidebar">
+            <h2>Contents</h2>
+            <ul class="toc">
+                <li><button data-target="notes">1 — Notes (Checklist)</button></li>
+                <li><button data-target="structure">2 — Folder Structure</button></li>
+                <li><button data-target="examples">3 — Examples (copy)</button></li>
+                <li><button data-target="live">4 — Live demo</button></li>
+                <li><button data-target="tips">5 — Tips & Best Practices</button></li>
+                <li><button data-target="datakeywordexplain">5 — What is Data-* Used in this form</button></li>
+            </ul>
+            <hr style="margin:12px 0;border:none;border-top:1px solid rgba(194, 183, 183, 0.03)" />
+            <div style="color:var(--muted);font-size:13px">Tip: use the <strong>Live demo</strong> to edit and preview
+                HTML/CSS right away.</div>
+        </aside>
+
+        <!-- class="main" (class) = ફક્ત CSS માટેનું custom નામ છે. તું main નામથી class assign કરી શકે છે → તેનો કોઈ built-in HTML અર્થ નથી. -->
+        <!-- CSS ma .main માટે કોઈ અલગ style નથી aapeli aa code ma but એટલે હાલ main class એ just a label છે (CSS માં use થતી નથી).
+Maybe future માં developer .main{...} style add કરશે અથવા JavaScript માં use કરશે.. -->
+        <section class="card main">
+
+            <div id="notes">
+
+
+                <div class="note-title">
+                    <h3>1 — Notes (Checklist)</h3>
+                    <!-- data-action પણ એજ પ્રકારનું HTML5 custom attribute છે, જેમ કે data-explain.
+                     
+                    What’s happening?
+
+                    data-action="toggle-explain" એ એક "label" છે.
+
+                    JS એ button શોધે છે જેના પાસે data-action="toggle-explain" છે.
+
+                    પછી click થાય ત્યારે, એ data-explain વાળા div ને show/hide કરે છે.-->
+
+                    <!-- 
+                    Why use data-action instead of id or class?
+
+                    Cleaner HTML → તમે દરેક બટન માટે અલગ id ન આપવો પડે.
+
+                    Semantic → attribute કહે છે કે "આ button નો action toggle-explain છે".
+
+                    Reusable → તમે project માં બીજા બટન માટે data-action="download", data-action="open-editor", વગેરે
+                    બનાવી શકો છો. -->
+                    <!-- 
+Example (multiple buttons with different actions):
+<button data-action="save">Save</button>
+<button data-action="delete">Delete</button>
+<button data-action="toggle-explain">Show/Hide</button>
+
+document.querySelectorAll('[data-action]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        const action = btn.dataset.action;  // "save", "delete", "toggle-explain"
+
+        if (action === 'save') {
+            console.log('Saving...');
+        } else if (action === 'delete') {
+            console.log('Deleting...');
+        } else if (action === 'toggle-explain') {
+            document.querySelector('[data-explain]').classList.toggle('hidden');
+        }
+    });
+});
+
+So, data-action is like a custom command name that you assign to a button (or link), and JavaScript reads it to decide what to do. -->
+
+
+                    <button class="collapse btn" data-action="toggle-explain">Show / Hide explanations</button>
+                </div>
+                <div class="meta">Short checklist you can copy into your project files as comments.</div>
+                <pre><code id="checklist">/*
+✅ Separate CSS file બનાવો → style.css
+✅ મોટા projects માં → CSS ને multiple files માં split કરો (header.css, footer.css, responsive.css)
+✅ Folder structure:
+project/
+ ├── index.html
+ ├── css/
+ │    ├── style.css
+ │    ├── responsive.css
+ ├── images/
+ └── js/
+*/</code></pre>
+                <!-- data-explain એ એક custom HTML attribute છે — જેને HTML5 માં data attributes કહેવામાં આવે છે.
+                Explanation:
+
+                HTML5 allows you to create attributes starting with data-.
+
+                Example: data-explain, data-id, data-user, data-copy, etc.
+
+                These don’t have predefined meaning in HTML.
+
+                Instead, they are for developers to store extra information in the markup. -->
+                <div class="explain" data-explain>
+                    <p><strong>Explanation:</strong> દરેક file નું ઉદ્દેશ् સ્પષ્ટ રાખો — એક file માત્ર styling માટે, કોઈ
+                        inline styles નહિ. બગ શોધવું સરળ બનશે અને reuse સરળ પડશે.</p>
+                </div>
+            </div>
+
+            <hr />
+
+            <div id="structure">
+                <h3>2 — Folder Structure</h3>
+                <p class="meta">A small, extendable structure for small-to-medium projects.</p>
+                <pre><code id="structure-code">project/
+ ├── index.html
+ ├── css/
+ │    ├── style.css        # base styles, variables
+ │    ├── layout.css       # grid, header, footer layout
+ │    ├── components.css   # buttons, cards, utilities
+ │    └── responsive.css   # media queries
+ ├── images/
+ ├── js/
+ │    └── app.js
+ ├── README.md
+ └── package.json (optional)</code></pre>
+                <div class="explain">This structure separates concerns: <em>layout</em>, <em>components</em>, and
+                    <em>responsive</em> rules live separately — easier to maintain.
+                </div>
+            </div>
+
+            <hr />
+
+            <div id="examples">
+                <h3>3 — Examples (copy & paste)</h3>
+                <p class="meta">Small snippets you can copy into files. Use the buttons to copy or open in live editor.
+                </p>
+
+                <div style="margin-top:8px">
+                    <strong>style.css (base)</strong>
+                    <div class="controls">
+                        <button class="btn" data-copy="#css1">Copy CSS</button>
+                        <button class="btn" data-open="#css1">Open in live demo</button>
+                    </div>
+                    <pre><code id="css1">:root{
+  --bg: #ffffff;
+  --text: #111827;
+  --accent: #06b6d4;
+}
+body{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial; color:var(--text); background:var(--bg)}
+header{padding:16px}
+.container{max-width:1000px;margin:0 auto;padding:16px}
+</code></pre>
+                </div>
+
+                <div style="margin-top:12px">
+                    <strong>responsive.css</strong>
+                    <div class="controls">
+                        <button class="btn" data-copy="#css2">Copy CSS</button>
+                        <button class="btn" data-open="#css2">Open in live demo</button>
+                    </div>
+                    <pre><code id="css2">@media (max-width:768px){
+  .container{padding:12px}
+  header h1{font-size:18px}
+}
+</code></pre>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div id="live">
+                <h3>4 — Live demo (edit & preview)</h3>
+                <div class="example">
+                    <div class="panel">
+                        <div style="font-size:13px;color:var(--muted)">HTML + CSS editor</div>
+                        <textarea id="editor">&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+    &lt;title&gt;Demo&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+    &lt;style&gt;body{font-family:system-ui;padding:20px} .box{padding:20px;border-radius:8px;background:#f1f5f9;color:#0f1724} &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello — Demo&lt;/h1&gt;
+    &lt;div class=&quot;box&quot;&gt;This area uses style.css and responsive.css&lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</textarea>
+
+                        <div style="margin-top:8px" class="controls">
+                            <button class="btn" id="run">Run</button>
+                            <button class="btn" id="reset">Reset</button>
+                            <button class="btn" id="download">Download HTML</button>
+                        </div>
+
+                        <div class="explain">Tip: paste your HTML here and press <strong>Run</strong> to preview
+                            instantly. Use <strong>Download</strong> to save the file.</div>
+                    </div>
+
+                    <div class="panel">
+                        <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Preview</div>
+                        <iframe id="preview" class="live-demo"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <hr />
+
+            <div id="tips">
+                <h3>5 — Tips & Best Practices</h3>
+                <ul>
+                    <li>Use one <strong>variables</strong> file (colors, spacing, typography) and import/use across
+                        other CSS files.</li>
+                    <li>Avoid too many global selectors — prefer utility classes and component-scoped rules.</li>
+                    <li>Comment your CSS files at top with purpose & last edited date.</li>
+                    <li>Use <code>README.md</code> for project-level instructions.</li>
+                </ul>
+                <div class="explain">Want these tips in Gujarati? I can add a Gujarati translation and inline
+                    explanations. </div>
+            </div>
+
+            <div id="datakeywordexplain">
+                <pre><code>
+    <h3>  1) data-* એટલે શું?</h3>
+
+    HTML માં આપણે ક્યારેક વધારાની માહિતી (extra info) રાખવી હોય, તો data-થી શરૂ થતું attribute બનાવીએ.
+
+    Example:
+
+    <button data-fruit="mango">Click me</button>
+
+
+    અહીં data-fruit="mango" છે → એટલે આ button સાથે "mango" નામની value રાખી.
+
+    પછી JavaScript માં વાંચી શકાય:
+
+    let btn = document.querySelector("button");
+    console.log(btn.dataset.fruit); // "mango"
+
+
+
+    2) હવે તારા project માં examples
+    a) data-explain
+    <div class="explain" data-explain>
+        <p>આ explanations છે</p>
+    </div>
+
+
+    👉 આ ફક્ત marker છે.
+    JavaScript easily કહી શકે → "મને એ element આપજે જેમાં data-explain છે".
+
+
+    b) data-action
+    <button data-action="toggle-explain">Show / Hide explanations</button>
+
+
+    👉 એટલે આ button ની action = toggle-explain છે.
+    JS તપાસશે → "આ button શું action માટે બનાવાયું છે?" અને એ મુજબ code ચલાવશે.
+
+
+    c) data-copy="#css1"
+    <button data-copy="#css1">Copy CSS</button>
+    <pre id="css1">body { color: red; }</pre>
+
+
+                👉 સમજ:
+
+                અહીં button માં લખ્યું છે → "copy કરવાનું target છે #css1".
+
+                એટલે જ્યારે આ button પર click કરશો, JS એ id="css1" વાળો
+                <pre> box શોધશે, એની અંદરનું text copy કરશે.
+
+JS માં:
+
+const sel = document.querySelector(btn.getAttribute('data-copy'));
+// btn.getAttribute('data-copy') === "#css1"
+
+d) data-open="#css1"
+<button data-open="#css1">Open in Live Demo</button>
+<pre id="css1">body { background: yellow; }</pre>
+
+
+                👉 સમજ:
+
+                Button કહે છે → "demo editor ખોલ અને એમાં #css1 box નું code મૂકી દે".
+
+                એટલે button નું કામ છે open target in editor.
+
+                3) Keyword સમજ
+
+                data-* એ keyword નથી, એ prefix છે.
+
+                data- પછી તું કંઈ પણ લખી શકે છે: data-user, data-role, data-copy, data-open…
+
+                એટલે તું પોતાનું custom keyword બનાવી શકે છે.
+
+                JavaScript એને વાંચશે element.dataset.NAME.
+
+                Example:
+
+                <div data-animal="lion"></div>
+                <script>
+                    let el = document.querySelector("div");
+                    console.log(el.dataset.animal); // "lion"
+                </script> </code> </pre>
+
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        // navigation
+        document.querySelectorAll('.toc button').forEach(b => b.addEventListener('click', () => {
+            const id = b.getAttribute('data-target');
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }));
+
+        // copy buttons
+        document.querySelectorAll('[data-copy]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const sel = document.querySelector(btn.getAttribute('data-copy'));
+                const txt = sel ? sel.textContent : '';
+                navigator.clipboard.writeText(txt).then(() => {
+                    btn.textContent = 'Copied ✓';
+                    setTimeout(() => btn.textContent = 'Copy CSS', 1400);
+                }).catch(() => alert('Clipboard not available'));
+            });
+        });
+
+        // open in live demo
+        document.querySelectorAll('[data-open]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const src = document.querySelector(btn.getAttribute('data-open')).textContent;
+                document.getElementById('editor').value = src;
+                document.getElementById('run').click();
+            });
+        });
+
+        // run preview
+        const preview = document.getElementById('preview');
+        document.getElementById('run').addEventListener('click', () => {
+            const code = document.getElementById('editor').value;
+            const blob = new Blob([code], { type: 'text/html;charset=utf-8' });
+            preview.src = URL.createObjectURL(blob);
+        });
+
+        //here we have used template html and default html code for reset button
+        const defaultHTML = document.getElementById('default-html').innerHTML.trim();
+
+
+        document.getElementById('reset').addEventListener('click', () => {
+            document.getElementById('editor').value = defaultHTML;
+            document.getElementById('run').click();
+        });
+
+
+        // download html
+        document.getElementById('download').addEventListener('click', () => {
+            const content = document.getElementById('editor').value;
+            const a = document.createElement('a');
+            const file = new Blob([content], { type: 'text/html' });
+            a.href = URL.createObjectURL(file);
+            a.download = 'demo.html';
+            a.click();
+        });
+
+        // toggle explanation
+        document.querySelector('[data-action="toggle-explain"]').addEventListener('click', (e) => {
+            const el = document.querySelector('[data-explain]');
+            if (!el) return;
+            el.style.display = el.style.display === 'none' ? '' : 'none';
+            e.target.textContent = el.style.display === 'none' ? 'Show / Hide explanations' : 'Show / Hide explanations';
+        });
+
+        // init preview
+        document.getElementById('run').click();
+    </script>
+</body>
+
+</html>
+
+<!--
+Code Explanation
+
+1) શરૂઆત — <!doctype html> થી <head> સુધી
+
+<!doctype html> → બ્રાઉઝરને કહે છે કે આ modern HTML5 page છે.
+
+<html lang="en"> → page English માં છે.
+
+<head> → અહીં page વિશેની information (title, CSS styles, meta tags) રાખીએ છીએ.
+
+<meta charset="utf-8"> → બધાં ભાષાના characters support કરવા.
+
+<meta name="viewport"...> → mobile / tablet પર responsive બનાવવા.
+
+<title> → browser tab માં જે title દેખાય એ.
+
+<style> → અહીં CSS લખ્યું છે page ને સુંદર બનાવવા.
+
+👉 સરળ ભાષામાં: ઉપરનો ભાગ pageનું introduction છે.
+
+
+2) <body> — page નો main ભાગ
+
+અહીં logo + heading છે → <header> માં.
+
+પછી sidebar (Contents list) છે → એમાં buttons છે "Notes", "Structure", "Examples" વગેરે.
+
+Main section → અહીં તમારે notes, code examples, live editor બધું મળે છે.
+
+👉 સરળ ભાષામાં: આ ભાગમાં તમને actual notes અને demo જોવા મળે છે.
+
+
+
+3) <template> use
+<template id="default-html"> ... </template>
+
+
+અહીં અંદર default demo HTML code રાખ્યો છે.
+
+Reset button દબાવો ત્યારે એ default code પાછું editor માં મૂકી દે છે.
+
+👉 સરળ ભાષામાં: Template = backup storage, જેથી “Reset” દબાવતાં original code પાછું આવી જાય.
+
+
+4) Examples (Copy & Open buttons)
+
+Example code pre અને code block માં રાખ્યું છે.
+
+Copy CSS → clipboard માં code copy થઇ જાય.
+
+Open in live demo → એ code editor માં ખૂલી જાય જેથી તરત preview જોઇ શકાય.
+
+👉 સરળ ભાષામાં: Copy button = કોપી પેન, Open button = practice માટે demo માં ખોલવું.
+
+
+5) Live Demo Section
+
+Left side: <textarea> (editor) → અહીં તમે HTML + CSS લખી શકો.
+
+Buttons:
+
+Run → Preview માં દેખાડે.
+
+Reset → Default code પાછું મૂકે.
+
+Download → HTML file download કરી શકાય.
+
+Right side: <iframe> (preview box) → તમારી code live ચાલે છે અહીં.
+
+👉 સરળ ભાષામાં: આ playground છે — લખો, Run કરો, જુઓ.
+
+
+6) JavaScript (bottom <script> માં)
+
+Navigation buttons → sidebar buttons ક્લિક કરતા section scroll થાય છે.
+
+Copy buttons → code copy થાય clipboard માં.
+
+Open in demo → example code editor માં મૂકે.
+
+Run button → editor નું code લઈને preview iframe માં load કરે.
+
+Reset button → templateમાંથી default code પાછું મૂકે.
+
+Download button → editor નું content .html file તરીકે save કરે.
+
+Toggle explanation → “Show / Hide explanation” button દબાવતાં સમજાવટ hide/show થાય.
+
+👉 સરળ ભાષામાં: Script એ brain છે — sidebar, copy, reset, download બધું કામ એ સંભાળે છે.
+
+
+
+
+-->

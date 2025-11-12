@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+        /*8) Object-fit
+
+➡️ Image/video કેવી રીતે fit થવું જોઈએ તે નક્કી કરે છે.
+        
+    cover (fill & crop)
+    contain (fit inside)
+    fill (stretch)
+
+9) Object-position
+➡️ Object (image/video) કઈ જગ્યાએ align થવું જોઈએ.
+
+12) Clip-path
+➡️ Element ને crop/shape કરવા.
+*/
+        img {
+            object-fit: contain;
+            object-position: top right;
+            clip-path: circle(50%);
+            /*polygon(10% 0%, 100% 0%, 100% 90%, 0% 100%, 0% 10%);*/
+            /* circle, ellipse, inset, polygon */
+
+
+        }
+
+        header {
+            background: #007bff;
+            color: white;
+            display: flex;
+            /* Split into 2 equal parts */
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        /* Make both children (h1 and nav) take equal width - flex: 1 on both <h1> and <nav> forces them to split the header into 50/50 width.*/
+        header h1,
+        header nav {
+            flex: 1;
+        }
+
+        /* Align title to left */
+        header h1 {
+            text-align: left;
+            margin: 0;
+        }
+
+        /* Align nav to right, but distribute links evenly inside - justify-content: space-evenly in <nav> spreads links evenly across its half.*/
+        nav {
+            display: flex;
+            justify-content: space-evenly;
+            gap: 0;
+            /* not needed if space-evenly is used */
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+    <title>Just to see</title>
+</head>
+
+<body>
+    <h1>Just to see</h1>
+    <p>This is my first HTML page created in VS Code.</p>
+    <img src="Downloads/largenative1.png" alt="My Image" width="200" height="200">
+    <header>
+        <h1>My Website</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+</body>
+
+</html>

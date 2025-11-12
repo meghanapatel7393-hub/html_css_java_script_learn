@@ -1,0 +1,85 @@
+To set up a simple Node.js server for testing file uploads or form submissions, follow these steps:
+
+---
+
+### 1. **Install Node.js**
+
+Download and install Node.js from [nodejs.org](https://nodejs.org/).
+
+---
+
+### 2. **Create a Project Folder**
+
+Open your terminal and run:
+
+```
+mkdir my-node-server
+cd my-node-server
+```
+
+---
+
+### 3. **Initialize a Node.js Project**
+
+```
+npm init -y
+```
+
+---
+
+### 4. **Install Express and Multer (for file uploads)**
+
+```
+npm install express multer
+```
+
+---
+
+### 5. **Create `server.js` File**
+
+Add this code to `server.js`:
+
+````javascript
+const express = require('express');
+const multer = require('multer');
+const upload = multer({ dest: 'uploads/' });
+
+const app = express();
+const PORT = 3000;
+
+// Serve static files (your HTML form)
+app.use(express.static(__dirname));
+
+// Handle file upload
+app.post('/upload', upload.single('avatar'), (req, res) => {
+  res.send('File uploaded successfully!');
+});
+
+// Handle normal form submission
+app.post('/submit', express.urlencoded({ extended: true }), (req, res) => {
+  res.send('Form submitted! Data: ' + JSON.stringify(req.body));
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});
+````
+
+---
+
+### 6. **Start the Server**
+
+```
+node server.js
+```
+
+---
+
+### 7. **Test Your Form**
+
+- Place your HTML file in the same folder.
+- Open `http://localhost:3000/HTML%20Forms.html` in your browser.
+- Try submitting your form or uploading a file.
+
+---
+Press cntoll + C to close server

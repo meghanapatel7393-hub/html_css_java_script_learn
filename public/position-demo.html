@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Positioning Types Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 2000px; /* to allow scrolling */
+    }
+
+    .container {
+      position: relative;
+      background: #f0f0f0;
+      padding: 20px;
+      margin: 20px;
+      border: 2px solid #ccc;
+      height: 300px;
+    }
+
+    .box {
+      width: 120px;
+      height: 120px;
+      line-height: 120px;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+
+    .static {
+      position: static;
+      background: #007bff;
+    }
+
+    .relative {
+      position: relative;
+      background: #28a745;
+      top: 20px;
+      left: 20px;
+    }
+
+    .absolute {
+      position: absolute;
+      background: #ff5722;
+      top: 10px;
+      right: 10px;
+    }
+
+    .fixed {
+      position: fixed;
+      background: #6f42c1;
+      bottom: 10px;
+      right: 10px;
+      z-index: 10;
+    }
+
+    .sticky {
+      position: sticky;
+      background: #ffc107;
+      top: 0; /* sticks to top of container while scrolling */
+    }
+
+    .spacer {
+      height: 500px;
+      background: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 style="text-align: center;">CSS Positioning Types</h1>
+
+  <div class="container">
+    <div class="box static">Static</div>
+    <div class="box relative">Relative</div>
+    <div class="box absolute">Absolute</div>
+    <div class="box sticky">Sticky</div>
+  </div>
+   <div class="box sticky">Sticky</div>
+
+  <div class="spacer">Scroll down to see Sticky & Fixed in action...</div>
+
+  <div class="box fixed">Fixed</div>
+
+</body>
+</html>

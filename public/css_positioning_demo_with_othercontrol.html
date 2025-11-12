@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- 
+હવે શું મળશે:
+
+🔝 Navbar → Scroll કરતાં Top પર stick થઈ રહેશે.
+
+🟢 Relative box → Parent container અંદર થોડું offset થઈને દેખાશે.
+
+🟠 Absolute box → Parent ના bottom-right પર fix થઈ જશે.
+
+🔻 Footer → હંમેશા screen ના bottom પર રહેશે, scroll કરો તો પણ દેખાશે. -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar & Footer Positioning</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 2000px;
+            /* Scroll માટે height વધારી */
+        }
+
+        /* 🔵 STICKY NAVBAR */
+        nav {
+            position: sticky;
+            top: 0;
+            /* 👈 viewport top પર stick */
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            font-size: 18px;
+            z-index: 100;
+            /* અન્ય elements ઉપર રહે */
+        }
+
+        /* 🟢 RELATIVE PARENT + ABSOLUTE CHILD */
+        .container {
+            position: relative;
+            /* parent relative કરવું જરૂરી */
+            background: #f0f0f0;
+            height: 300px;
+            margin: 40px 20px;
+            border: 2px dashed #aaa;
+            padding: 2 0px;
+        }
+
+        .relative-box {
+            position: relative;
+            background: #28a745;
+            color: white;
+            width: 120px;
+            height: 120px;
+            line-height: 120px;
+            text-align: center;
+            border-radius: 8px;
+            left: 30px;
+            /* થોડું ખસાડ્યું */
+            top: 10px;
+        }
+
+        .absolute-box {
+            position: absolute;
+            background: #ff5722;
+            color: white;
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            text-align: center;
+            border-radius: 8px;
+            bottom: 10px;
+            right: 10px;
+            /* parent ના right-bottom માં રહેશે */
+        }
+
+        /* 🟣 FIXED FOOTER */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #6f42c1;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .spacer {
+            height: 800px;
+            background: #ddd;
+            margin: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sticky Navbar -->
+    <nav>
+        🧭 Sticky Navbar
+    </nav>
+
+    <!-- Scroll space -->
+    <div class="spacer">⬇ Scroll Down ⬇</div>
+
+    <!-- Relative Container (Parent) -->
+    <div class="container">
+        <div class="relative-box">Relative</div>
+        <div class="absolute-box">Absolute</div>
+    </div>
+
+
+    <div class="spacer"></div>
+
+    <!-- Fixed Footer -->
+    <footer>
+        📌 Fixed Footer - હંમેશા નીચે દેખાશે
+    </footer>
+
+</body>
+
+</html>

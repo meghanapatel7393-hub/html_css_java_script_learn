@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Position Super Demo</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 2000px;
+            /* scroll માટે */
+        }
+
+        /* ✅ Sticky Navbar */
+        nav {
+            background: #333;
+            color: white;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            text-align: center;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: #ff9800;
+            /* scroll થયા પછી રંગ બદલાઈ જાય */
+        }
+
+        .container {
+            position: relative;
+            background: #f0f0f0;
+            border: 3px dashed #ccc;
+            margin: 20px;
+            height: 300px;
+        }
+
+        .box {
+            width: 120px;
+            height: 120px;
+            line-height: 120px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            animation: pulse 2s infinite alternate;
+        }
+
+        /* 🔵 Static */
+        .static {
+            position: static;
+            background: #007bff;
+        }
+
+        /* 🟢 Relative */
+        .relative {
+            position: relative;
+            background: #28a745;
+            top: 20px;
+            left: 20px;
+        }
+
+        /* 🔴 Absolute */
+        .absolute {
+            position: absolute;
+            background: #ff5722;
+            top: 10px;
+            right: 10px;
+        }
+
+        /* 🟣 Fixed Floating Button */
+        .fixed-demo {
+            position: fixed;
+            background: #6f42c1;
+            bottom: 100px;
+            right: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ⚓ Fixed Footer */
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* ✨ Animation Effect */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        /* Scroll Guide */
+        .scroll-space {
+            height: 500px;
+            background: linear-gradient(#eee, #ccc);
+            text-align: center;
+            line-height: 500px;
+            font-size: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">🔝 Sticky Navbar (Scroll કરો)</nav>
+
+    <h1 style="text-align:center;">CSS Position Super Demo</h1>
+
+    <div class="container">
+        <div class="box static">Static</div>
+        <div class="box relative">Relative</div>
+        <div class="box absolute">Absolute</div>
+    </div>
+
+    <div class="scroll-space">Scroll કરો અને જુઓ Sticky Navbar & Fixed Button</div>
+
+    <div class="fixed-demo">📌 Fixed Box</div>
+
+    <footer>⚓ Fixed Footer</footer>
+
+    <script>
+        // Navbar color change on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+
+</html>
+
+
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="css_positioning_style.css">
+    <title>CSS Positioning</title>
+   
+</head>
+
+<body>
+    <h1>CSS Positioning : Check css in css_positioning_style. css file </h1>
+    <p>Positioning in CSS allows you to control the layout and placement of HTML elements on a web page.
+        There are several positioning schemes available in CSS, each serving different purposes. Here are the main types
+        of positioning:</p>
+    <p>position property:
+        CSS માં elements default રીતે static position માં હોય છે. પણ position બદલી શકાય છે:</p>
+    <hr>
+    <p>Static : Default value. કોઈ special positioning લાગુ નથી થતું.</p>
+    <p>Relative : Element પોતાની original જગ્યા પર રહેશે પણ top, left, right, bottom થી થોડું ખસેડી શકો.</p>
+    <p>Absolute : Element તેની નજીકના positioned parent (જેમાં relative, absolute, fixed, sticky છે) સામે place થશે.
+        જો parent ના હોય → તો browser window પ્રમાણે place થશે.
+    </p>
+    <p>Fixed : Always window સામે fix રહેશે. Scroll કરશો તો પણ એ હલશે નહીં</p>
+    <p>Sticky : Element normal flow માં રહે છે, પણ scroll થતાં એક જગ્યા પર ચોંટાઈ જાય છે. Mostly top, left, bottom,
+        right સાથે વપરાય છે.</p>
+
+    <div class="box relative">Relative</div>
+
+    <div class="absolute-parent">
+        Parent (Relative)
+        <div class="box absolute">Absolute</div>
+    </div>
+
+    <div class="box fixed">Fixed</div>
+
+    <div style="height: 200px;">Scroll down...</div>
+    <div class="box sticky">Sticky</div>
+    <div style="height: 1000px;">Keep Scrolling...</div>
+
+
+    <p>Z-index</p>
+
+    લેયર મેનેજમેન્ટ માટે વપરાય છે.
+    મોટું value હોય તો element ઉપર દેખાય.
+    ફક્ત positioned elements (relative, absolute, fixed, sticky) પર કામ કરે છે.
+    .box1 { position: relative; z-index: 1; }
+    .box2 { position: relative; z-index: 5; }
+    Output : box2 box1 ના ઉપર આવશે.
+
+    
+    <p>Overflow</p>
+
+    જો content box કરતાં મોટું હોય તો શું કરવું તે નક્કી કરે છે.
+
+    Values:
+    visible (default) → બહાર નીકળી શકે.
+    hidden → બહારનું છુપાઈ જશે.
+    scroll → scrollbar દેખાશે (હંમેશા).
+    auto → scrollbar ફક્ત જરૂર પડે ત્યારે દેખાશે.
+
+    <p>Float</p>
+
+    Element ને left/right side પર "તેરવા" દે છે.
+    Mostly images કે નાના boxes textની બાજુમાં રાખવા.
+    પરંતુ modern layoutમાં Flexbox/Grid prefer થાય છે.
+
+    <p>Clear</p>
+    Float કર્યા પછી elements overlap ન થાય તે માટે વપરાય છે.
+    .clearfix { clear: both; }
+    Float કરેલા elements પછી નીચે રાખવા.
+
+    <p>Display</p>
+    Element કેવી રીતે display થશે તે નક્કી કરે છે.
+
+    Common values:
+
+    block (new line લે, full width)
+    inline (same line રહે)
+    inline-block (same line + width/height set કરી શકો)
+    flex, grid (modern layouts)
+    none (completely hide)
+
+
+    <p>Visibility</p>
+    
+    Element દેખાય કે નહીં.
+    visible → દેખાય
+    hidden → જગ્યા રાખે છે પણ દેખાતું નથી.
+
+    <p>Box-sizing</p>
+    
+    Width/height કેવી રીતે ગણવી તે નક્કી કરે છે.
+    content-box (default) → width ફક્ત content માટે.
+    border-box → width = content + padding + border (recommended).
+    
+    <p>Object-fit</p>
+    
+    Image/video કેવી રીતે fit થવું જોઈએ તે નક્કી કરે છે.
+    cover (fill & crop)
+    contain (fit inside)
+    fill (stretch)
+    
+
+    <p>Object-position</p>
+    Object (image/video) કઈ જગ્યાએ align થવું જોઈએ.
+    img { object-fit: cover; object-position: top right; }
+    
+    <p>Cursor</p>
+    Mouse pointer style બદલવા.
+    button { cursor: pointer; }
+    
+    <p>Pointer-events</p>
+    Element પર click/hover allow કે block કરવા.
+    auto → normal
+    none → click ignore
+    
+    <p>Clip-path</p>
+    Element ને crop/shape કરવા.
+    .box { clip-path: circle(50%); }
+
+    
+    <p>Aspect-ratio</p>
+    Width:Height proportion fix કરે છે.
+    .box { aspect-ratio: 16/9; }
+    
+    <p>Resize</p>
+    User element ને resize કરી શકે કે નહીં.
+    textarea { resize: both; }
+
+    Summary (Gujarati સરળ સમજણ):
+    Z-index, Overflow → mostly positioning સાથે કામ કરે છે.
+    Float, Clear → જૂના સમયના layout માટે.
+    Flexbox/Grid preferred. - modern layout માટે.
+    Display, Visibility → element દેખાવા/છુપાવા માટે.
+    Box-sizing → size ગણતરી સુધારવા માટે.
+    Object-fit, Object-position → images/videos perfect દેખાડવા માટે.
+    Cursor, Pointer-events → user interaction control કરવા.
+    Clip-path, Aspect-ratio, Resize → shape, proportion, resize behavior બદલવા.
+
+</body>
+
+</html> -->

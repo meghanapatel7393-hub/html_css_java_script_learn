@@ -1,0 +1,180 @@
+/**
+position એ CSS property છે જે કોઈપણ box/element કેવી રીતે place કરવો તે browserને કહે છે.
+અહીં 5 મુખ્ય પ્રકાર છે:
+
+1️⃣ Static (ડિફોલ્ટ)
+
+📌 Meaning:
+જેવું HTML માં લખ્યું છે એ જ જગ્યા પર element રહી જાય.
+તમે top, left વગેરે લગાવો તો પણ effect નહીં થાય.
+
+👶 Example for Kids:
+જેવું ટેબલ પર રમકડાં પંક્તિમાં મૂકેલા હોય — કોઈને ઉચકતા નહીં, એ ત્યાં જ રહે.
+
+
+2️⃣ Relative
+
+📌 Meaning:
+Element તેની normal જગ્યા પરથી થોડું ખસેડી શકો (top, left, right, bottomથી).
+તેના કારણે page layout તૂટતું નથી, બાકી બધું એના પાછળ adjust થાય છે.
+
+👶 Example:
+ટેબલ પર રમકડું થોડું આગળ-પાછળ ખસેડવું, પણ એ હજી ટેબલ પર જ રહે છે.
+
+Element પહેલી જેમ normal flow માં રહે છે (એની જગ્યા ત્યાં જ રહે).
+
+પછી તમે top, left, right, bottom થી થોડું ખસેડી શકો.
+
+એ ખસેડવાથી બાજુના બીજા elements disturb નથી થતા – એમને લાગે છે કે element હજી પણ એની original જગ્યા પર છે.
+
+📌 Example:
+જો એક box પાસે relative છે અને તમે top: 20px; left: 20px; લખો તો box 20px નીચે અને 20px જમણી ખસે છે, પણ layout એની જૂની જગ્યા પ્રમાણે જ રહે છે.
+
+3️⃣ Absolute
+
+📌 Meaning:
+Elementને હવાની જેમ ઉંચકીને મૂકી શકો.
+એ તેની નજીકના positioned parent (relative, absolute, fixed, sticky parent) મુજબ place થશે.
+જો parent પાસે position ન હોય → window (screen) મુજબ place થશે.
+
+👶 Example:
+કાગળ પર ચિત્ર દોર્યું, પછી એક સ્ટીકર લઇને કાગળના ચોક્કસ ખૂણે ચોંટાડવું.
+
+Element normal flowમાંથી બહાર આવી જાય છે (એની જગ્યા ખાલી થઈ જાય).
+
+એ એની નજીકના positioned parent (જેમાં relative, absolute, fixed, sticky હોય) પ્રમાણે place થાય છે.
+
+જો કોઈ parent પાસે position ન હોય → તો browser window (body) પ્રમાણે place થાય છે.
+
+તમે top, left, right, bottom થી exact સ્થાન fix કરી શકો.
+
+📌 Example:
+જો parent પાસે position: relative; છે અને child પાસે position: absolute; top: 0; right: 0; છે → તો એ child parent ના top-right corner માં ચાલશે.
+જો parent પાસે position ન હોય તો એ સીધું window ના top-right માં જશે.
+
+4️⃣ Fixed
+
+📌 Meaning:
+Element હંમેશા screen પર fix રહે, scroll કરો છતાં એ હલતું નથી.
+Mostly navbar, chat icon, footer માટે વપરાય છે.
+
+👶 Example:
+તમારા ટી-શર્ટ પર badge લગાવવું → તમે ચાલો પણ badge તમારી સાથે રહે.
+
+5️⃣ Sticky
+
+📌 Meaning:
+Element normal flowમાં રહે, પણ scroll કરતાં એક position પર ચોંટાઈ જાય છે (top, left, bottom).
+
+👶 Example:
+Whiteboard પર post-it note મૂકવું → board નીચે લઈ જાઓ પણ note એની જગ્યા પર અટકી રહે.
+
+સરળ ભાષામાં તુલના:
+Feature	Relative	Absolute
+Layout માં જગ્યા રાખે છે?	✅ હા (original જગ્યા સાચવે છે)	❌ ના (જગ્યા ખાલી થઈ જાય)
+Parent મુજબ place થાય છે?	❌ ના (એની પોતાની જગ્યા પરથી ખસે છે)	✅ હા (positioned parent પ્રમાણે place થાય છે)
+Mostly ઉપયોગ?	નાના offset માટે (element થોડું ખસાડવું હોય ત્યારે)	ચોક્કસ સ્થાન fix કરવા (corner, overlay, popup)
+
+*/
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Position Demo</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      height: 2000px; /* scroll માટે */
+    }
+
+    /* Navbar Sticky */
+    nav {
+      background: #333;
+      color: white;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* Footer Fixed */
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .container {
+      position: relative;
+      background: #f0f0f0;
+      border: 2px solid #ccc;
+      margin: 20px;
+      height: 300px;
+    }
+
+    .box {
+      width: 120px;
+      height: 120px;
+      line-height: 120px;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+
+    .static {
+      position: static;
+      background: #007bff;
+      top: 20px; /* no effect */
+      left: 20px; /* no effect */
+    }
+
+    .relative {
+      position: relative;
+      background: #28a745;
+      top: 20px;
+      left: 20px;
+    }
+
+    .absolute {
+      position: absolute;
+      background: #ff5722;
+      top: 10px;
+      right: 10px;
+    }
+
+    .fixed-demo {
+      position: fixed;
+      background: #6f42c1;
+      bottom: 80px;
+      right: 10px;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>🔝 Sticky Navbar - Scroll કરો, હંમેશા Top પર રહેશે</nav>
+
+  <h1 style="text-align:center;">CSS Position Demo</h1>
+
+  <div class="container">
+    <div class="box static">Static</div>
+    <div class="box relative">Relative</div>
+    <div class="box absolute">Absolute</div>
+  </div>
+
+  <p style="padding: 20px;">Scroll કરો અને જુઓ Fixed button & Sticky Navbar ક્યાં રહે છે</p>
+
+  <div class="fixed-demo">📌 Fixed Box</div>
+
+  <footer>⚓ Fixed Footer</footer>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!-- 1. Z-Index શું છે?
+
+z-axis (depth) પર elements ને arrange કરવા માટે વપરાય છે.
+
+High z-index ધરાવતો element → ઉપર દેખાય છે.
+
+Low z-index ધરાવતો element → પાછળ છુપાય છે.
+
+Default value = auto (browser પોતે નક્કી કરે).
+
+
+2. Syntax
+.box1 {
+  position: absolute;
+  top: 50px;
+  left: 50px;
+  z-index: 1; /* ઉપર આવશે */
+}
+
+.box2 {
+  position: absolute;
+  top: 80px;
+  left: 80px;
+  z-index: 2; /* box1 થી ઉપર */
+}
+
+
+3. Rule of Thumb
+
+z-index works only on positioned elements
+(relative, absolute, fixed, sticky) → static પર કામ નથી કરતું.
+
+Higher value → ઉપર.
+
+Equal value → જે HTML માં પછી defined છે એ ઉપર આવશે. 
+
+
+5. Practical Uses
+
+✅ Dropdown menus (navbar પર dropdown હંમેશા ઉપર દેખાવું જોઈએ).
+✅ Modals / Popups.
+✅ Tooltip ઉપર બતાવવા.
+✅ Slider images overlap order.
+
+-->
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        .box {
+            width: 150px;
+            height: 150px;
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            line-height: 150px;
+        }
+
+        .box1 {
+            background: red;
+            top: 50px;
+            left: 50px;
+            z-index: 1;
+        }
+
+        .box2 {
+            background: green;
+            top: 100px;
+            left: 100px;
+            z-index: 2;
+        }
+
+        .box3 {
+            background: blue;
+            top: 150px;
+            left: 150px;
+            z-index: 3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box box1">Box 1</div>
+    <div class="box box2">Box 2</div>
+    <div class="box box3">Box 3</div>
+</body>
+
+</html>

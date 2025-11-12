@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+/**
+હવે આપણે Flexbox child alignment step-by-step શીખીએ.
+આ સમજશો તો responsive design તમારે માટે બહુ easy બની જશે.
+Flexbox Main Concepts
+
+Flexbox પાસે બે મુખ્ય axes હોય છે:
+
+Main Axis → flex-direction પ્રમાણે (row અથવા column)
+
+Cross Axis → main axisના perpendicular
+
+📌 flex-direction: row → main axis left → right, cross axis top → bottom
+📌 flex-direction: column → main axis top → bottom, cross axis left → right
+
+
+Important Properties
+Property શું કરે છે ક્યાં લાગુ પડે છે
+justify-content Main axis પર child elements align કરે છે Parent (flex container)
+align-items Cross axis પર બધા child align કરે છે Parent
+align-self Cross axis પર individual child align કરે છે Individual child
+flex-wrap જગ્યા નહીં હોય ત્યારે next line માં મૂકે છે Parent
+gap children વચ્ચે space આપે છે (margin ના બદલે) Parent
+
+Step by Step સમજાવો
+
+justify-content → children ને main axis પર position કરે છે
+
+flex-start (default) → શરૂઆતમાં
+
+center → મધ્યમાં
+
+flex-end → અંતમાં
+
+space-between → પ્રથમ અને છેલ્લું edge પર, વચ્ચે equal gap
+
+space-around → બધા boxની આસપાસ equal gap
+
+space-evenly → બધે equal space
+
+align-items → cross axis પર બધાં children એકસાથે align કરે છે
+
+stretch (default) → બધા height parent જેટલા થઈ જાય (row હોય તો vertical stretch)
+
+flex-start, center, flex-end → cross axis પર start, middle, end
+
+align-self → Individual child માટે cross axis alignment override
+
+flex-wrap → જો જગ્યા નથી તો box next line માં move થાય
+
+Best Practice:
+
+Parent container પર display: flex મુકો.
+
+Main axis alignment માટે justify-content
+
+Cross axis alignment માટે align-items
+
+Mobile responsive માટે flex-wrap: wrap અને media queryમાં flex-direction: column કરો.
+*/
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox Alignment Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .flex-container {
+            display: flex;
+            flex-direction: row;
+            /* row / column try karo */
+            justify-content: center;
+            /* main axis alignment */
+            align-items: center;
+            /* cross axis alignment */
+            flex-wrap: wrap;
+            /* children next line માં જવા દે */
+            gap: 10px;
+            height: 250px;
+            background: #f4f4f4;
+            border: 2px dashed #aaa;
+        }
+
+        .box {
+            background: #007bff;
+            color: white;
+            font-weight: bold;
+            padding: 20px;
+            border-radius: 8px;
+            flex: 0 0 100px;
+            /* flex-grow flex-shrink flex-basis */
+            text-align: center;
+        }
+
+        .special {
+            background: #ff5722;
+            align-self: flex-end;
+            /* only this box cross axis પર નીચે જશે */
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Flexbox Alignment Demo</h2>
+
+    <div class="flex-container">
+        <div class="box">1</div>
+        <div class="box">2</div>
+        <div class="box special">3</div>
+        <div class="box">4</div>
+    </div>
+
+    <p><b>Try:</b> flex-direction ને column કરો → હવે justify-content vertical alignment કરે છે!</p>
+
+</body>
+
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animation Demo</title>
+    <style>
+        /* 🔵 Base style for all div */
+        div {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            animation: example 4s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        /* Background color animation */
+        @keyframes example {
+            from {
+                background-color: red;
+            }
+
+            to {
+                background-color: yellow;
+            }
+        }
+
+        /* Text color change */
+        @keyframes colorChange {
+            from {
+                color: red;
+            }
+
+            to {
+                color: blue;
+            }
+        }
+
+        h1 {
+            animation: colorChange 2s infinite alternate;
+        }
+
+        /* Moving box */
+        @keyframes moveBox {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(200px, 0);
+            }
+
+            100% {
+                transform: translate(200px, 200px);
+            }
+        }
+
+        .box {
+            background: green;
+            animation: moveBox 4s linear infinite;
+            /* transform-based animation (better performance) */
+        }
+
+        /* When box class added, ADD second animation instead of replacing */
+        /* જો એક સાથે બે animation ચાલવી હોય → comma-separated લખો: */
+        .boxnew {
+            /* keep background animation AND add move animation */
+            animation: example 4s linear infinite,
+                moveBox 4s linear infinite;
+            /* background: green !important; */
+            /* override background if you want */
+        }
+
+        /* Bouncing ball */
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(200px);
+            }
+        }
+
+        .ball {
+            background: red;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        /* 🎯 Animation Timing Demo 
+        Here why used Flex :
+
+        કારણ: Flexbox એ સિમ્પલ સોલ્યુશન છે બધાં box ને side-by-side રાખવા માટે.
+        display: flex; → children horizontally (row) ગોઠવાઈ જાય છે (default direction row છે).
+        gap: 10px; → box વચ્ચે 10px નું space auto add કરે છે (margin individually નાખવાની જરૂર નથી).
+        margin-top: 40px; → container ને ઉપરથી space આપે છે જેથી text સાથે ચોંટે નહિ.
+        
+Flexbox ના ફાયદા અહીં
+
+Auto Row Layout:
+            બધા .timing-box horizontally એક લાઇનમાં nicely ગોઠવાઈ જાય છે.
+            (જો flex ન હોય તો તેઓ block element હોવાથી એકબીજા નીચે દેખાશે).
+
+            Responsive:
+            Screen નાની થાય ત્યારે flex boxes wrap પણ કરી શકાય છે (જો આપણે flex-wrap: wrap; ઉમેરીએ).
+
+            Gap Property Support:
+            gap CSS property direct support કરે છે — margin નાખતા extra calculation કરવાની જરૂર નથી.
+
+
+            Alternative (Without Flex)
+
+            જો હું flex ના વાપરો તો box ને side-by-side લાવવા માટે મને આ કરવું પડે:
+
+            .timing-box {
+              display: inline-block;
+              margin-right: 10px;
+            }
+આ થોડું વધુ કામ લાગે છે.
+
+margin છેલ્લાં box પર પણ લાગશે એટલે extra space મળે છે.
+
+vertical alignment perfect ના આવે (inline-block baseline issue). <b>So Better is FLEX</b>
+        */
+        .timing-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .timing-box {
+            width: 50px;
+            height: 50px;
+            background: blue;
+            position: relative;
+            animation-duration: 2s;
+            animation-iteration-count: infinite;
+            animation-name: moveTiming;
+        }
+
+
+        /* 
+        This Is Not Work Because - મુખ્ય મુદ્દો એ છે કે –
+જો તમે animation-name લગાવો છો, તો transform property animation દ્વારા override થતી રહે છે, એટલે hoverનું transform કામ નહીં કરે.
+        
+        .timing-container:hover .timing-box {
+            transform: translateX(100px);
+        } 
+            
+        Key Difference:
+
+animation → browser સતત control કરશે (hover, clickથી stop થતું નથી).
+
+transition → change થાય ત્યારે run થાય (hover, click, JS event).
+        */
+
+        @keyframes moveTiming {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(200px);
+            }
+        }
+
+        .linear {
+            background: red;
+            animation-timing-function: linear;
+        }
+
+        .ease-in {
+            background: blue;
+            animation-timing-function: ease-in;
+        }
+
+        .ease-out {
+            background: green;
+            animation-timing-function: ease-out;
+        }
+
+        .ease-in-out {
+            background: orange;
+            animation-timing-function: ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Base DIV Animation (Red ↔ Yellow)</h2>
+    <div></div>
+
+    <h2>Text Color Change</h2>
+    <h1>Hello Animation!</h1>
+
+    <h2>Moving Box (Green, transform-based)</h2>
+    <div class="box"></div>
+
+    <h2>Div with Box Class (background + move animation together)</h2>
+    <div class="boxnew"></div>
+
+    <h2>Bouncing Ball</h2>
+    <div class="ball"></div>
+
+    <h2>Animation Timing Function Demo</h2>
+    <p>Observe speed difference of <b>linear</b>, <b>ease-in</b>, <b>ease-out</b>, <b>ease-in-out</b></p>
+    <div class="timing-container">
+        <div class="timing-box linear"></div>
+        <div class="timing-box ease-in"></div>
+        <div class="timing-box ease-out"></div>
+        <div class="timing-box ease-in-out"></div>
+    </div>
+
+    <p><b> સમજૂતી
+
+            ✅ Base div Style: હવે બધા div પાસે base red ↔ yellow animation છે.
+            ✅ Class Override: જ્યારે તમે class="box" કે class="ball" લગાવો છો ત્યારે તે ખાસ class ની animation લાગશે
+            (અને base
+            div નો background override થશે).
+            ✅ Transform vs Left/Top: હવે box move કરવા માટે transform: translate() વાપર્યું છે – આ વધુ smooth છે અને GPU
+            accelerated છે.
+            ✅ Timing Function Demo: ચાર boxes side-by-side move થાય છે:
+
+            Linear: constant speed
+
+            Ease-in: શરૂઆત slow → પછી fast
+
+            Ease-out: શરૂઆત fast → પછી slow
+
+            Ease-in-out: slow start + slow end (middle fast)</b></p>
+
+</body>
+
+</html>

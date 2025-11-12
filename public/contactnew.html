@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="symentic_tag_style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <h1>Contact Us</h1>
+    </header>
+
+    <main>
+        <section class="contact">
+            <h2>Get in Touch</h2>
+            <form id="contactForm" action="/contact" method="post">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+
+                <input type="submit" value="Submit">
+            </form>
+
+            <!-- Message area for success/error -->
+            <div id="form-message" style="margin-top: 10px; font-weight: bold;"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 My Website</p>
+    </footer>
+
+    <!-- Include fetch JS -->
+    <script>
+        const contactForm = document.getElementById('contactForm');
+        const messageDiv = document.getElementById('form-message');
+
+        contactForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            const formData = new FormData(contactForm);
+
+            if (!formData.get('name') || !formData.get('email') || !formData.get('message')) {
+                messageDiv.textContent = 'Please fill in all fields';
+                messageDiv.style.color = 'red';
+                return;
+            }
+
+            try {
+                const response = await fetch('/contact', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    messageDiv.textContent = result.message;
+                    messageDiv.style.color = 'green';
+                    contactForm.reset();
+                } else {
+                    messageDiv.textContent = result.error || 'Error submitting form';
+                    messageDiv.style.color = 'red';
+                }
+            } catch (error) {
+                console.error('Network or server error:', error);
+                messageDiv.textContent = 'Failed to submit form. Please try again later.';
+                messageDiv.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+
+</html>

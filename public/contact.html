@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="symentic_tag_style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+
+            </ul>
+        </nav>
+        <h1>Contact Us</h1>
+    </header>
+    <main>
+        <section class="contact">
+            <h2>Get in Touch</h2>
+            <form id="contactMe" action="/contact" method="post">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" required></textarea>
+
+                <input type="submit" value="Submit">
+            </form>
+        </section>
+    </main>
+
+
+
+    <footer>
+        <p>&copy; 2023 My Website</p>
+    </footer>
+
+    <!-- //inline script for fetch API form submission handling working fine  -->
+    <!-- <script>
+        const contactForm = document.getElementById('contactMe');
+        contactForm.addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            // Get form data
+            // Step 1: Get form data directly
+            const formData = new FormData(contactForm);
+
+            // Validate
+            // Step 2: Validation using FormData.get()
+            if (!formData.get('name') || !formData.get('email') || !formData.get('message')) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Send to Node.js server
+            // Step 3: Send using Fetch API
+            try {
+                const response = await fetch('/contact', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    alert('Form submitted successfully!');
+                    contactForm.reset();
+                } else {
+                    alert('Error submitting form.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to submit form. Please try again later.');
+            }
+        });
+    </script> -->
+
+
+    <!-- external js file create issue because its load befor html so we use defer in script tag
+     “Load this JS file but wait until the HTML is fully parsed before running it.”
+     
+     some notes: 
+     Your inline script worked because it was at the bottom — DOM was already loaded.
+
+    Your external script failed because it ran before the DOM was ready (most likely).
+
+    Solution: Use defer or DOMContentLoaded to ensure JS runs after DOM is available.
+
+    if external script not work then use "defer" in script tag like this way  
+    
+    <script src="script.js" defer></script>
+     -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

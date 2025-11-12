@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @keyframes example {
+            from {
+                background-color: red;
+            }
+
+            to {
+                background-color: yellow;
+            }
+        }
+
+        div {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            animation-name: example;
+            animation-duration: 4s;
+            animation-iteration-count: infinite;
+        }
+
+        /* Example – Text Color Change */
+        @keyframes colorChange {
+            from {
+                color: red;
+            }
+
+            to {
+                color: blue;
+            }
+        }
+
+        h1 {
+            animation: colorChange 2s infinite alternate;
+        }
+
+
+        /* Example – Moving Box - in anoter demo used other way -  /* transform-based animation (better performance) */
+        @keyframes moveBox {
+            0% {
+                left: 0px;
+                top: 0px;
+            }
+
+            50% {
+                left: 200px;
+                top: 0px;
+            }
+
+            100% {
+                left: 200px;
+                top: 200px;
+            }
+        }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            background: green;
+            position: relative;
+            /*without set relativ property animation not work*/
+            animation: moveBox 4s infinite;
+        }
+
+        div.box {
+            width: 100px;
+            height: 100px;
+            background: green;
+            position: relative;
+            /*without set relativ property animation not work*/
+            animation: moveBox 4s infinite;
+        }
+
+        /* Example – Bouncing Ball */
+        @keyframes bounce {
+
+            0%,
+            100% {
+                top: 0px;
+            }
+
+            50% {
+                top: 200px;
+            }
+        }
+
+        .ball {
+            width: 50px;
+            height: 50px;
+            background: red;
+            border-radius: 50%;
+            position: relative;
+            animation: bounce 1s infinite ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+    <p>પણ જો આપણે કોઈ element ને continuous animation આપવી હોય (જેમ કે text blink કરવું, ball move કરવી, image rotate
+        કરવી) તો CSS Animations ઉપયોગી છે.</p>
+    <p>
+        <b>1. Syntax</b>
+        @keyframes animationName {
+        from { property: value; }
+        to { property: value; }
+        }
+
+        અથવા
+
+        @keyframes animationName {
+        0% { property: value; }
+        50% { property: value; }
+        100% { property: value; }
+        }
+
+        પછી એ animation ને element પર લાગુ કરવું: .element {
+        animation: animationName duration timing-function delay iteration-count direction;
+        }
+
+    </p>
+
+    <p>here DIV is animated using keyframes animation name is example and duration is 4s and iteration count is infinite
+        and direction is normal and timing function is linear and delay is 0s and property is background color.</p>
+    <div></div>
+
+    <h2>Example – Text Color Change - Text color red ↔ blue change થશે continuously.</h2>
+    <h1>Hello Animation!</h1>
+
+    <h2>Example – Moving Box - Box square pattern માં move થશે.</h2>
+    <div class="box"></div>
+    <button class="box">Hello button</button>
+
+
+    <!-- 4. Animation Properties
+
+    animation-name → keyframesનું નામ
+
+    animation-duration → કેટલો સમય (e.g. 3s)
+
+    animation-timing-function → speed style (linear, ease-in, etc.)
+
+    animation-delay → કેટલો time wait કર્યા પછી start કરવું
+
+    animation-iteration-count → કેટલી વાર repeat કરવું (1, infinite)
+
+    animation-direction → normal, reverse, alternate, alternate-reverse
+
+    animation-fill-mode → animation બાદ final state રાખવી કે નહીં (forwards, backwards, both) -->
+
+    <h2>Example – Bouncing Ball - Ball continuously ઉપર-નીચે jump કરશે.</h2>
+    <div class="ball"></div>
+
+    <p> <b>સવાલ 1:</b>
+
+        moving box not work without position: relative;?
+
+        ✅ હા, એ સાચું છે.
+        કારણ:
+
+        left, top, right, bottom જેવા CSS properties માત્ર ત્યારે જ કામ કરે છે જ્યારે element positioned હોય.
+
+        Positioned એટલે કે position: relative, absolute, fixed અથવા sticky.
+
+        જો તમે position: static (default) રાખો છો તો left અને top ignore થઇ જાય છે એટલે box move નહીં થાય.
+
+        📌 યાદ રાખવા જેવું:
+
+        જો container માં box move કરવો હોય તો position: relative વાપરો.
+
+        જો completely screen પર box move કરવો હોય તો position: absolute પણ વાપરી શકો છો.</p>
+
+    <p>
+        <b> સવાલ 2:</b>
+
+        div પર પહેલેથી CSS છે, પરંતુ જ્યારે હું class add કરું (જેમ કે class="box") તો ફક્ત class વાળો style લાગુ પડે
+        છે, div વાળો style કેમ નહિ?
+
+        ✅ કારણ: CSS specificity & cascade rules.
+
+        તમારી પાસે છે:
+
+        div { background-color: red; }
+        .box { background: green; }
+
+
+        જ્યારે તમે
+        div class="box" લખો છો ત્યારે બન્ને style લાગુ પડે છે — પણ .box ની specificity div કરતાં વધારે છે.
+
+        એટલે final result .box નું background green થશે.
+        <br><br>
+        📌 <b> યાદ રાખવા જેવું:</b>
+
+        class selector (.box) always wins over element selector (div) કારણ કે specificity વધારે છે.
+
+        જો તમને બંને લાગુ કરવા હોય તો તમે properties combine કરી શકો:
+
+        div.box { /* div + class selector વધારે specific છે */
+        border: 2px solid black;
+        }
+
+
+        આ રીતે તમે div ની base style રાખી શકો અને extra style add કરી શકો.
+
+        Short-hand Syntax Use કરો
+        ઉદાહરણ તરીકે:
+
+        .box {
+        animation: moveBox 4s linear infinite alternate;
+        }
+
+
+        આ એક લાઇનમાં બધી property લખી શકો.
+
+        Combine Animations
+        એક જ element પર multiple animations આપી શકો:
+
+        animation: moveBox 4s infinite, colorChange 2s infinite alternate;
+
+
+        Ease Functions શીખો
+        linear, ease-in, ease-out, ease-in-out કેવી રીતે speed change કરે છે તે observe કરો.
+
+    </p>
+
+</body>
+
+</html>

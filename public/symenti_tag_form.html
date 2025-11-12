@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Website</title>
+    <link rel="stylesheet" href="symentic_tag_style.css">
+    <!--  Font Awesome CSS file  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="contactnew.html">Contact New</a></li>
+            </ul>
+        </nav>
+        <h1>My Website</h1>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Welcome to My Website</h2>
+            <p>This is a professional website built with semantic tags.</p>
+            <a href="about.html" class="btn">Learn More</a>
+        </section>
+
+        <section class="features">
+            <h2>Features</h2>
+            <ul>
+                <li>
+                    <i class="fas fa-check"></i>
+                    <h3>Responsive Design</h3>
+                    <p>This website is fully responsive and works well on all devices.</p>
+                </li>
+                <li>
+                    <i class="fas fa-check"></i>
+                    <h3>SEO Friendly</h3>
+                    <p>This website is optimized for search engines to improve visibility.</p>
+                </li>
+                <li>
+                    <i class="fas fa-check"></i>
+                    <h3>Accessible Design</h3>
+                    <p>This website is designed to be accessible to all users, including those with disabilities.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="testimonials">
+            <h2>Testimonials</h2>
+            <ul>
+                <li>
+                    <p>"This website is amazing! The design is beautiful and the content is informative."</p>
+                    <p>- John Doe, User</p>
+                </li>
+                <li>
+                    <p>"I love how responsive this website is. It works great on my mobile device."</p>
+                    <p>- Jane Smith, User</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="contact">
+            <h2>Contact Us</h2>
+            <form id="contactMe" action="/contact" method="post">
+                <input type="text" name="name" placeholder="Your Name">
+                <input type="email" name="email" placeholder="Your Email">
+                <textarea name="message" placeholder="Your Message"></textarea>
+                <input type="submit" value="Submit">
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 My Website</p>
+    </footer>
+
+    <!-- external js file create issue because its load befor html so we use defer in script tag
+     “Load this JS file but wait until the HTML is fully parsed before running it.”
+     
+     some notes: 
+     Your inline script worked because it was at the bottom — DOM was already loaded.
+
+    Your external script failed because it ran before the DOM was ready (most likely).
+
+    Solution: Use defer or DOMContentLoaded to ensure JS runs after DOM is available.
+     -->
+    <script src="script.js" defer></script>
+</body>
+
+</html>

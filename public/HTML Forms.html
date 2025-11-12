@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <title>HTML Tables</title>
+</head>
+<!-- HTML5 Form Attributes
+required, placeholder, pattern, autofocus
+
+readonly, disabled, minlength, maxlength
+
+multiple, step, value
+
+novalidate -->
+
+<body>
+    <h1>HTML Forms</h1>
+    <p>This is the HTML Forms page of the website.</p>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form">Learn More about Forms</a>
+    <!-- Form Explanation -->
+    <h2>Form Explanation</h2>
+    <p>
+        Forms are used to collect user input. Forms can contain various types of input elements such as text fields,
+        checkboxes, radio buttons, and submit buttons.
+    </p>
+
+    <!-- Here work this without script because this is not nested form -->
+    <label for="output">Output Form 1:</label>
+    <form oninput="result.value = parseInt(a.value) + parseInt(b.value)">
+        <label for="a">Number 1:</label>
+        <input type="number" id="a" name="a" value="0">
+        +
+        <label for="b">Number 2:</label>
+        <input type="number" id="b" name="b" value="0">
+        =
+        <output name="result" for="a b">0</output>
+    </form>
+    <br><br>
+
+    <!-- Other way -->
+    <label for="output">Output Form 2:</label>
+    <form>
+        <input type="number" id="num1" value="0">
+        +
+        <input type="number" id="num2" value="0">
+        =
+        <output id="sum">0</output>
+    </form>
+    <script>
+        const num1 = document.getElementById('num1');
+        const num2 = document.getElementById('num2');
+        const sum = document.getElementById('sum');
+        function updateSum() {
+            sum.value = (parseFloat(num1.value) || 0) + (parseFloat(num2.value) || 0);
+        }
+        num1.addEventListener('input', updateSum);
+        num2.addEventListener('input', updateSum);
+    </script>
+    <br><br>
+
+    <form oninput="total.value = price.value * qty.value">
+        <label for="price">Price:</label>
+        <input type="number" id="price" name="price" value="10">
+        <label for="qty">Qty:</label>
+        <input type="number" id="qty" name="qty" value="2">
+        <label for="total">Total:</label>
+        <output name="total" for="price qty">20</output>
+    </form>
+    <br><br>
+
+    <!-- 
+        It lets you use a custom image as a submit button.
+        When clicked, it submits the form and also sends the click coordinates (name.x and name.y) to the server.
+        Useful for forms where you want a graphical button instead of text. -->
+    <form action="/submit" method="post">
+        <label for="submitImage">Submit with Image:</label>
+        <input type="image" src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt="Submit" width="40"
+            height="40">
+    </form>
+    <br><br>
+
+    <!-- Your form uses action="/upload" and method="post", but unless you have a server set up at /upload, nothing will happen.
+HTML alone cannot process file uploads—you need a backend (Node.js, PHP, Python, etc.) to receive and save the file. -->
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <label for="avatar">Upload Avatar:</label>
+        <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg">
+        <input type="submit" value="Upload">
+    </form>
+    <br><br>
+
+    <!-- Form Code -->
+    <h2>Form 3 Code</h2>
+    <!-- 👉 આખું form માટે browser autocomplete ચાલુ કે બંધ કરી શકાય. -->
+    <!-- <form autocomplete="off"></form> -->
+    <form action="/submit" method="post">
+
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required pattern="^[A-Za-z\s]+$" title="Please enter a valid name"
+            placeholder="Here we set custome error message" maxlength="50" minlength="2">
+        <span id="nameError" style="color:red"></span>
+        <script>
+            document.getElementById('name').addEventListener('invalid', function (event) {
+                event.preventDefault();
+                document.getElementById('nameError').textContent = this.title;
+            });
+            document.getElementById('name').addEventListener('input', function () {
+                document.getElementById('nameError').textContent = '';
+            });
+
+        </script>
+        <br><br>
+
+
+
+
+        <!-- THIS is NOT work Because Nested Form. Your calculation form is not working because you have nested forms in your HTML, which is invalid and causes browsers to ignore the inner form’s logic. -->
+        <!-- This is work out side of form because Nested form is not allowed in HTML. -->
+
+        <!-- <label for="output">Output:</label>
+        <form oninput="result.value = parseInt(a.value) + parseInt(b.value)">
+            <label for="a">Number 1:</label>
+            <input type="number" id="a" name="a" value="0">
+            +
+            <label for="b">Number 2:</label>
+            <input type="number" id="b" name="b" value="0">
+            =
+            <output name="result" for="a b">0</output>
+        </form> -->
+
+        <label for="aa">Number 1:</label>
+        <input type="number" id="aa" name="aa" value="0">
+        +
+        <label for="bb">Number 2:</label>
+        <input type="number" id="bb" name="bb" value="0">
+        =
+        <output name="resultm" for="aa bb">0</output>
+
+        <!-- Above calculation form is work with script at bottom of this page. -->
+
+        <br><br>
+
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your full name" maxlength="50"
+            minlength="2" title="Please enter a valid name" pattern="^[A-Za-z\s]+$">
+        <br><br>
+
+        <label for="email">Email:</label>
+        <!-- autocomplete="on" - Browser પૂર્વમાં ભરેલા values suggest કરશે  
+         autofocus - Page load થતા જ cursor આ field પર આવશે. 
+         disabled - Field પૂરેપૂરી રીતે બંધ (User edit કરી શકતો નથી અને submit પણ નહીં થાય). 
+         readonly - Field માત્ર વાંચી શકાય, બદલાઈ શકતું નથી.-->
+        <input type="email" id="email" name="email" required placeholder="Enter your email address"
+            pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" title="Please enter a valid email address"
+            autocomplete="on" autofocus>
+        <br><br>
+
+        <label for="emails">Multiple Emails:</label>
+        <!-- Allows entering multiple email addresses, separated by commas. -->
+        <input type="email" name="emails" multiple placeholder="Enter emails separated by comma">
+        <br><br>
+
+        <label for="pin">PIN Code:</label>
+        <input type="text" id="pin" name="pin" pattern="[0-9]{6}" placeholder="6 digit PIN" required>
+        <br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required placeholder="Enter your password" minlength="8"
+            title="Password must be at least 8 characters long"
+            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$">
+        <br><br>
+        <label for="mobile">Mobile Number:</label>
+        <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" required
+            placeholder="Enter your 10-digit mobile number" title="Please enter a valid 10-digit mobile number">
+        <br><br>
+        <label for="num1">Number 1:</label>
+        <input type="number" id="num1" name="num1" required min="0" max="100" step="1" value="0"
+            title="Please enter a number between 0 and 100" placeholder="Enter a number between 0 and 100">
+        <br><br>
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required title="Please enter a valid date of birth" max="2025-12-31"
+            min="1900-01-01" placeholder="YYYY-MM-DD" pattern="\d{4}-\d{2}-\d{2}"
+            title="Please enter a valid date of birth">
+        <br><br>
+        <label for="meeting">Meeting Date:</label>
+        <input type="date" id="meeting" name="meeting" min="2025-01-01" max="2025-12-31" step="7">
+        <br><br>
+        <label for="bio">Bio:</label>
+        <textarea id="bio" name="bio" rows="4" cols="50" placeholder="Tell us something about yourself..."
+            required></textarea>
+        <br><br>
+
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" min="0" max="120" required placeholder="Enter your age" step="1"
+            value="0" title="Please enter a valid age between 0 and 120" maxlength="3">
+        <br><br>
+
+        <label for="color">Favorite Color:</label>
+        <input type="color" id="color" name="color" required>
+        <br><br>
+        <label for="favcolor">Pick a color:</label>
+        <input type="color" id="favcolor" name="favcolor" value="#ff0000">
+        <br><br>
+        <!-- select single file -->
+        <label for="file">Upload File:</label>
+        <input type="file" id="file" name="file" required>
+        <br><br>
+        <!-- Allows selecting multiple files. -->
+        <label for="files">Upload Multiple Files:</label>
+        <input type="file" multiple>
+        <br><br>
+
+        <!-- accept attribute is used to specify the types of files that the server accepts (that can be submitted through a file upload). -->
+        <label for="avatar">Upload specify the types of files Avatar:</label>
+        <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg">
+        <br><br>
+
+        <label for="website">Website:</label>
+        <input type="url" id="website" name="website" required>
+        <br><br>
+        <label for="quantity">Quantity (1-10):</label>
+        <input type="range" id="quantity" name="quantity" min="1" max="10" required>
+        <br><br>
+
+        <!-- <progress>: For showing progress bars. -->
+        <label for="progress">Progress:</label>
+        <progress id="progress" value="70" max="100"></progress>
+
+        <!-- <meter>: For showing a scalar measurement (like disk usage). -->
+        <label for="disk">Disk Usage:</label>
+        <meter id="disk" value="0.6">60%</meter>
+        <br><br>
+
+        <label for="gender">Gender:</label>
+        <input type="radio" id="male" name="gender" value="male" required>
+        <label for="male">Male</label>
+        <input type="radio" id="female" name="gender" value="female" required>
+        <label for="female">Female</label>
+        <input type="radio" id="other" name="gender" value="other" required>
+        <label for="other">Other</label>
+        <br><br>
+
+
+        <!-- Group radio buttons for better layout and accessibility -->
+        <!-- <fieldset> is an HTML element used to group related form controls (like radio buttons or checkboxes) together.
+            It draws a box around the grouped items, making the form easier to read and understand.
+            <legend> is used inside a <fieldset> to provide a caption or title for the group. It appears at the top of
+                    the box. -->
+        <fieldset>
+            <legend>Gender</legend>
+            <label>
+                <input type="radio" name="gender" value="male" required>
+                Male
+            </label>
+            <label>
+                <input type="radio" name="gender" value="female" required>
+                Female
+            </label>
+            <label>
+                <input type="radio" name="gender" value="other" required>
+                Other
+            </label>
+        </fieldset>
+
+        <br><br>
+
+        <label for="hobbies">Hobbies:</label>
+        <input type="checkbox" id="reading" name="hobbies" value="reading">
+        <label for="reading">Reading</label>
+        <input type="checkbox" id="traveling" name="hobbies" value="traveling">
+        <label for="traveling">Traveling</label>
+        <input type="checkbox" id="gaming" name="hobbies" value="gaming">
+        <label for="gaming">Gaming</label>
+        <br><br>
+
+        <fieldset>
+            <legend>Hobbies</legend>
+            <label>
+                <input type="checkbox" id="reading" name="hobbies" value="reading">
+                Reading
+            </label>
+            <label>
+                <input type="checkbox" id="traveling" name="hobbies" value="traveling">
+                Traveling
+            </label>
+            <label>
+                <input type="checkbox" id="gaming" name="hobbies" value="gaming">
+                Gaming
+            </label>
+        </fieldset>
+        <br><br>
+
+        <fieldset disabled> <!-- disabled - Field પૂરેપૂરી રીતે બંધ (User edit કરી શકતો નથી અને submit પણ નહીં થાય). -->
+            <legend>Disabled Fieldset</legend>
+            <label for="disabledInput">Disabled Input:</label>
+            <input type="text" id="disabledInput" name="disabledInput" value="Cannot edit this"
+                placeholder="Disabled input">
+        </fieldset>
+
+
+        <label for="country">Country:</label>
+        <select id="country" name="country" required>
+            <option value="usa">USA</option>
+            <option value="canada">Canada</option>
+            <option value="uk">UK</option>
+            <option value="australia">Australia</option>
+            <option value="other">Other</option>
+        </select>
+        <br><br>
+        <!-- Allows selecting more than one option. -->
+        <label for="options">Select multiple options:</label>
+        <select multiple>
+            <option>Option 1</option>
+            <option>Option 2</option>
+            <option>Option 3</option>
+            <option>Option 4</option>
+            <option>Option 5</option>
+        </select>
+        <br><br>
+
+        <!-- The <optgroup> element is used inside a <select> dropdown to group related options together under a label. This makes long dropdowns easier to read and use. -->
+        <!-- Each <optgroup> has a label that appears as a heading in the dropdown. -->
+        <label for="countrys">Country:</label>
+        <select id="countrys" name="country" required>
+            <optgroup label="North America">
+                <option value="usa">USA</option>
+                <option value="canada">Canada</option>
+                <option value="mexico">Mexico</option>
+            </optgroup>
+            <optgroup label="Europe">
+                <option value="uk">UK</option>
+                <option value="germany">Germany</option>
+                <option value="france">France</option>
+            </optgroup>
+            <optgroup label="Australia & Others">
+                <option value="australia">Australia</option>
+                <option value="other">Other</option>
+            </optgroup>
+        </select>
+        <br><br>
+
+        <!-- Using <datalist> for Autocomplete  <datalist>: For providing autocomplete options for an <input>.-->
+        <label for="browser">Choose your browser:</label>
+        <input list="browsers" id="browser" name="browser">
+        <datalist id="browsers">
+            <option value="Chrome">
+            <option value="Firefox">
+            <option value="Safari">
+            <option value="Edge">
+            <option value="Opera">
+        </datalist>
+        <br><br>
+
+        <!-- aria-* attributes are used to improve accessibility for users who rely on screen readers or other assistive technologies. They help describe elements and their roles, states, or properties when HTML alone isn’t enough. -->
+        <!-- They don’t change how things look, but they help screen readers understand your content. -->
+
+        <!-- Common aria-* Attributes
+        aria-label: Gives an accessible name to an element.
+        aria-labelledby: References another element as the label.
+        aria-describedby: References another element that describes this one.
+        aria-required="true": Marks a field as required for screen readers.
+        aria-invalid="true": Marks a field as invalid for screen readers.
+        aria-live: Announces dynamic changes (like calculation results). -->
+
+        <label for="email">Email:</label>
+        <!-- Marks a field as required for screen readers. -->
+        <input type="email" id="email" name="email" required aria-required="true" aria-label="Email address">
+        <output id="sum" aria-live="polite">0</output>
+        <br><br>
+
+        <button aria-label="Close" type="button">✖</button>
+        <br><br>
+        <label for="username">Username:</label>
+        <!-- References another element that describes this one. -->
+        <input type="text" id="username" aria-describedby="usernameHelp">
+        <small id="usernameHelp">Your username must be 6-12 characters.</small>
+        <br><br>
+
+        <!-- Normal checkbox -->
+        <input type="checkbox" id="subscribe" name="subscribe">
+        <label for="subscribe">Subscribe to newsletter</label>
+        <br><br>
+
+        <!-- Indicates the checked state of checkboxes or radio buttons (useful for custom controls). -->
+        <!-- This is used for CUSTOM checkbox -->
+        <!-- <div role="checkbox" aria-checked="false" tabindex="0">Subscribe to newsletter</div> -->
+        <div class="custom-checkbox" role="checkbox" aria-checked="false" tabindex="0" id="newsletterCheckbox">
+            <span class="custom-box"></span>
+            Subscribe to newsletter
+        </div>
+        <!-- handle custom checkbox with script below  -->
+        <script>
+            const checkbox = document.getElementById('newsletterCheckbox');
+            const box = checkbox.querySelector('.custom-box');
+
+            /*************  ✨ Windsurf Command ⭐  *************/
+            /**
+             * Toggles the state of a custom checkbox element.
+             * 
+             * @description
+             * This function toggles the state of a custom checkbox element. It
+             * checks the current state of the checkbox by reading the
+             * aria-checked attribute, then it toggles the state by setting
+             * the aria-checked attribute to the opposite value and by
+             * toggling the 'checked' class on the checkbox element.
+             */
+            /*******  2d50d1f5-1e14-4f7c-9410-ab9cf48cb74f  *******/
+            function toggleCheckbox() {
+                const checked = checkbox.getAttribute('aria-checked') === 'true';
+                checkbox.setAttribute('aria-checked', !checked);
+                box.classList.toggle('checked', !checked);
+            }
+
+            // Click interaction
+            checkbox.addEventListener('click', toggleCheckbox);
+
+            // Keyboard interaction (space/enter) - using keyboard space or enter key to toggle the checkbox state work also
+            checkbox.addEventListener('keydown', function (e) {
+                if (e.key === ' ' || e.key === 'Enter') {
+                    e.preventDefault();
+                    toggleCheckbox();
+                }
+            });
+        </script>
+
+        <br><br>
+        <!-- Marks an element as disabled for assistive tech. -->
+        <button aria-disabled="true">Not Available</button>
+        <br><br>
+        <!-- 
+
+        aria-live="polite" tells screen readers to announce changes to this element.
+        aria-live="assertive" would announce changes immediately, interrupting other speech.
+        aria-live="off" would disable announcements.
+        aria-live="polite" is the default value for aria-live.
+
+
+            Where to Use Them
+            On form fields to clarify their purpose.
+            On dynamic content (like <output>) to announce changes.
+            On custom controls (like styled buttons or tabs). -->
+
+        <details>
+            <summary>More Information</summary>
+            <p>This section can be expanded or collapsed by the user.</p>
+        </details>
+        <br><br>
+        <label for="search">Search:</label>
+        <input type="search" id="search" name="search" placeholder="Type to search...">
+        <br><br>
+
+        <label for="month">Select Month:</label>
+        <input type="month" id="month" name="month">
+
+        <label for="week">Select Week:</label>
+        <input type="week" id="week" name="week">
+
+        <label for="appt">Select Time:</label>
+        <input type="time" id="appt" name="appt">
+        <br><br>
+        <input type="datetime-local">
+        <br><br>
+
+
+        <!-- Used to store data not visible to the user. -->
+        <input type="hidden" name="hiddenField" value="someValue">
+        <br><br>
+        <!-- Resets all form fields to their initial values. -->
+        <input type="reset" value="Reset">
+
+
+        <!-- Two different ways to create a submit button -->
+        <input type="submit" value="Submit">
+
+        <button type="submit">Login</button>
+    </form>
+
+    <!-- we can also use this script for live calculation -->
+    <script>
+        // This script enables live calculation for the sum
+        const a = document.getElementById('aa');
+        const b = document.getElementById('bb');
+        const result = document.querySelector('output[name="resultm"]');
+        function updateSum() {
+            result.value = (parseInt(a.value) || 0) + (parseInt(b.value) || 0);
+        }
+        a.addEventListener('input', updateSum);
+        b.addEventListener('input', updateSum);
+    </script>
+
+
+    <br>
+    <a href="index.html">Back to Home</a>
+</body>
+
+</html>

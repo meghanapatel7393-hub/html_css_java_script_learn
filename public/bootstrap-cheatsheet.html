@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap Full Cheatsheet Demo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-3">
+
+  <h1 class="text-center text-primary mb-5">🚀 Bootstrap Cheatsheet Demo</h1>
+
+  <!-- Container & Grid -->
+  <section class="mb-5">
+    <h2>1. Container & Grid System</h2>
+    <div class="container text-center">
+      <div class="row">
+        <div class="col bg-primary text-white p-3">Col 1</div>
+        <div class="col bg-success text-white p-3">Col 2</div>
+        <div class="col bg-danger text-white p-3">Col 3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Typography -->
+  <section class="mb-5">
+    <h2>2. Typography</h2>
+    <p class="h1">h1. Heading</p>
+    <p class="h2">h2. Heading</p>
+    <p class="lead">This is a lead paragraph</p>
+    <p><mark>Highlighted</mark>, <del>Deleted</del>, <u>Underlined</u></p>
+  </section>
+
+  <!-- Colors -->
+  <section class="mb-5">
+    <h2>3. Colors & Background</h2>
+    <p class="text-primary">Primary Text</p>
+    <p class="bg-warning p-2">Background Warning</p>
+    <p class="bg-dark text-light p-2">Dark Background</p>
+  </section>
+
+  <!-- Buttons -->
+  <section class="mb-5">
+    <h2>4. Buttons</h2>
+    <button class="btn btn-primary">Primary</button>
+    <button class="btn btn-success">Success</button>
+    <button class="btn btn-outline-danger">Outline Danger</button>
+    <button class="btn btn-lg btn-warning">Large Warning</button>
+  </section>
+
+  <!-- Forms -->
+  <section class="mb-5">
+    <h2>5. Forms</h2>
+    <form>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" placeholder="name@example.com">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control">
+      </div>
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="check1">
+        <label class="form-check-label" for="check1">Remember me</label>
+      </div>
+      <button class="btn btn-success">Submit</button>
+    </form>
+  </section>
+
+  <!-- Tables -->
+  <section class="mb-5">
+    <h2>6. Tables</h2>
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr><th>#</th><th>Name</th><th>Age</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Bhavesh</td><td>25</td></tr>
+        <tr><td>2</td><td>Ravi</td><td>30</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Cards -->
+  <section class="mb-5">
+    <h2>7. Cards</h2>
+    <div class="card" style="width:18rem;">
+      <img src="https://picsum.photos/200/100" class="card-img-top" alt="demo">
+      <div class="card-body">
+        <h5 class="card-title">Card Title</h5>
+        <p class="card-text">This is an example card.</p>
+        <a href="#" class="btn btn-primary">Go somewhere</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alerts & Badges -->
+  <section class="mb-5">
+    <h2>8. Alerts & Badges</h2>
+    <div class="alert alert-primary">Primary Alert</div>
+    <div class="alert alert-success">Success Alert</div>
+    <button class="btn btn-dark">
+      Notifications <span class="badge bg-danger">5</span>
+    </button>
+  </section>
+
+  <!-- Navbar -->
+  <section class="mb-5">
+    <h2>9. Navbar</h2>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">MySite</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </section>
+
+  <!-- Modal -->
+  <section class="mb-5">
+    <h2>10. Modal</h2>
+    <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#myModal">Open Modal</button>
+    <div class="modal fade" id="myModal">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Example Modal</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">This is modal body content.</div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button class="btn btn-primary">Save changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accordion -->
+  <section class="mb-5">
+    <h2>11. Accordion</h2>
+    <div class="accordion" id="accordionExample">
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#collapseOne">Item 1</button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse show">
+          <div class="accordion-body">Content for item 1.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseTwo">Item 2</button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse">
+          <div class="accordion-body">Content for item 2.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Carousel -->
+  <section class="mb-5">
+    <h2>12. Carousel</h2>
+    <div id="demoCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://picsum.photos/id/1015/600/200" class="d-block w-100">
+        </div>
+        <div class="carousel-item">
+          <img src="https://picsum.photos/id/1016/600/200" class="d-block w-100">
+        </div>
+        <div class="carousel-item">
+          <img src="https://picsum.photos/id/1018/600/200" class="d-block w-100">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#demoCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#demoCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Utilities -->
+  <section>
+    <h2>13. Utilities (Spacing, Flex, Shadows)</h2>
+    <div class="d-flex gap-3 mb-3">
+      <div class="p-3 bg-primary text-white shadow">Flex 1</div>
+      <div class="p-3 bg-success text-white shadow">Flex 2</div>
+      <div class="p-3 bg-danger text-white shadow">Flex 3</div>
+    </div>
+    <p class="m-5 bg-light">This has margin 5</p>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

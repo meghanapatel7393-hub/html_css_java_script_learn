@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<!-- 
+2) હવે દરેક option નો વિશ્લેષણ (Gujarati) — સરળ અને ટૂ-દ-કોઈન્ટ
+(A) Submenu accordion — શું અને કેમ
+
+શું: sidebar માં submenu items રાખવા માટે જલદી બતાવવા/છુપાવવા જરૂરી control.
+
+કેવી રીતે: દરેક submenu માટે એક <button class="submenu-toggle" aria-expanded="false" aria-controls="panel-id"> અને નીચે <div id="panel-id" class="submenu-panel" aria-hidden="true"> રાખો.
+
+પ્રથમ કોડમાં: અમે submenu-toggle પર click અને keyboard (Enter/Space) listener ઉમેર્યો — toggle caret અને aria-expanded/aria-hidden update થાય છે. CSS max-height transition થી smooth expansion થાય છે.
+
+Accessibility: button ઉપયોગ કરો (ન કે clickable <div>), અને aria-expanded/aria-controls નિશ્ચિત રાખો.
+
+(B) focus-trap library — usage અને fallback
+
+શું માટે: જ્યારે sidebar off-canvas ખુલ્લું હોય તો keyboard tab focus પર છલકાયો ન જ જાય અને પરિણામે users keyboard-only અથવા screen-reader વાપરનારા safe રહે.
+
+How to use library: demo માં https://unpkg.com/focus-trap@6/dist/focus-trap.umd.js અપાઈ છે. પછી:
+
+focusTrapInstance = window.createFocusTrap(sidebar, { fallbackFocus: sidebar });
+focusTrapInstance.activate();
+// deactivate -> focusTrapInstance.deactivate();
+
+
+Why fallback: CDN ના કોઈ કારણથી unavailable હોય તો vanilla fallback બનાવ્યો છે (fallbackKeyHandler) — Tab trapping અને Escape close handle કરે છે.
+
+Integration tip: તમારા real app માં npm ઉપયોગ કરો:
+
+npm install focus-trap
+
+
+અને bundler માં import { createFocusTrap } from 'focus-trap';
+
+(C) animated CSS-only hamburger → X
+
+સ્કીમ: 3 span lines positioned absolute; CSS rules transform top & bottom lines to rotate into X and hide mid line using opacity:0 when button has aria-expanded="true".
+
+ફાયદા: purely CSS animation (GPU-friendly) and accessible since JS only toggles aria-expanded; screen readers will announce toggle state.
+
+(D) Integration steps — integrate into previous hybrid layout
+
+Copy sidebar markup: replace your old <aside> with the new accessible markup (desktop nav + mobile off-canvas clone).
+
+CSS variables: add --sidebar-w and other variables to your root so widths and transitions consistent.
+
+Include overlay & mobile sidebar classes: add the .overlay element after <aside> or inside layout root.
+
+Add JS: include the provided JS (defer recommended) — it handles clone, accordion setup, hamburger toggle, focus-trap activation & cleanup.
+
+Test flows:
+
+Desktop: confirm desktop <aside.sidebar> visible, mobile off-canvas hidden.
+
+Mobile: hamburger shows, click opens, overlay clickable, Esc closes.
+
+Dependencies: if you want focus-trap via npm, import & instantiate; CDN used in demo is ok for prototype.
+
+3) Extra lessons / tips (practical)
+
+Keyboard support: always add Enter/Space handling to custom toggles; ensure Tab trap when modals/menus open.
+
+ARIA: use role="dialog" for off-canvas if needed; aria-hidden when hidden.
+
+Performance: prefer transform for animations (translate/rotate/scale) over top/left to use GPU.
+
+Focus return: always return focus to the trigger (hamburger) when closing — we do that.
+
+Mobile scroll lock: add class no-scroll to body and CSS body.no-scroll { overflow:hidden; } (demo uses class).
+
+DRY: clone desktop nav to mobile or maintain a template function to render both, so your menu content only maintained once.
+
+4) Small walkthrough: What to change to adapt to your existing project
+
+If your existing layout already has .layout, replace the desktop aside with .sidebar code and paste the mobile <aside id="sidebar"> + <div id="overlay">. Add the script at end of body (defer).
+
+If you use a frontend framework (React/Vue), convert the logic to components: Sidebar component, Accordion subcomponent, and use focus-trap library via npm (not CDN).
+
+If server-side rendering, ensure id attributes (panel-1, panel-2) unique and present in both desktop & mobile clones or use template rendering instead of cloning.
+
+5) Small checklist to test (run these after integration)
+
+ Desktop: sidebar shown; submenu toggles expand/collapse; keyboard Enter toggles submenu.
+
+ Desktop: focus order normal; no off-canvas trap active.
+
+ Mobile (<820px): hamburger visible; press opens sidebar; overlay shown.
+
+ Mobile: Tab stays inside sidebar; Esc closes; clicking overlay closes.
+
+ After close: focus returns to hamburger.
+
+ Theme toggle persists (localStorage).
+
+ No console errors.
+ -->
+
+<!-- 
+ what is and use of this "https://unpkg.com/focus-trap@6/dist/focus-trap.umd.js" file?
+
+ 
+હા, હું તમને સંપૂર્ણ રીતે સમજાવી દઈશ કે focus-trap શું છે, તે કેમ કામ કરે છે, તેની ઉપયોગીતા શું છે, તેની setup કેવી રીતે કરવી, ફાયદા-નુકસાન — લગભગ બધુજ.
+
+Links માં આપેલી ફાઈલ — https://unpkg.com/focus-trap@6/dist/focus-trap.umd.js — એ UMD build (universal module definition) છે focus-trap લાઇબ્રેરીનું — એટલે કે એ લાઇટવેઇટ JavaScript લાઇબ્રેરી છે, અને UMD ફોર્મેટમાં болған build છે, જેથી તમે તેને <script> ટૅગથી સીધા HTML માં ઉપયોગ કરી શકો છો.
+
+1. “What is focus-trap?” — મોટે ભાગે સમજ
+
+focus-trap એ એક vanilla JavaScript લાઇબ્રેરી છે જે “Focus Trapping”ને સુવિધા આપે છે — અર્થাৎ, જ્યારે તમે એક UI component (જેમ કે Modal, Dialog, Side Menu) ખુલ્લો રાખો, ત્યારે keyboard focus (Tab / Shift+Tab / click) તેનું component ની અંદર જ રહે — બહાર ન નીકળે. 
+GitHub
++2
+npm
++2
+
+જે UI elements focusable હોય (buttons, inputs, links, etc.), તે UI part ની અંદર tabbing અને shift+tabbing બાદ પણ focus બહાર ન જાય — loop/infinite wrap-around કરે. 
+GitHub
++2
+CSS-Tricks
++2
+
+જ્યારે focus-trap બંધ થાય કે deactivate થાય, ત્યારે focus પાછું મુકવામાં આવે તે element પર, જે પ્રાપ્તિક્રમે trap activate થાય તે પહેલા active હતું (એ often “trigger” element હોય છે). 
+GitHub
++2
+focus-trap.github.io
++2
+
+focus-trap લાઇબ્રેરીનું dependency tabbable છે, જેને UMD build સાથે bundle નથી કરવામાં આવેલું, એટલે UMD version ઉપયોગ કરતી વખતે તમે tabbable લાઇબ્રેરી પણ જુદુંથી લોડ કરવી પડશે. 
+GitHub
++2
+npm
++2
+
+એટલું જ કારણ કે UMD build focus-trap.umd.jsમાં tabbable dependency bundled નથી
+
+
+2. Use cases (ક્યાં ઉપયોગ થાય છે) & કારણ (જરૂર)
+
+focus-trap સૌથી વધુ ઉપયોગી થાય છે ત્યારે તમને UI component બનાવવાના હોય જેમાં:
+
+Modal dialogs / popups — જ્યારે modal ખોલાય છે, user ને UI interaction modalની અંદર જ રહેવી જોઈએ, અને background UI elements focusable ન રહે.
+
+Dropdown menus — જ્યારે dropdown open છે, tabbing dropdown items વચ્ચે જ રહે, કપીને બહાર ન જવું.
+
+Side menus / drawers — hamburger menu drawer open થાય ત્યારે focus drawer ની અંદર જ રહેવી જોઈએ.
+
+Accessible UI components — accessibility (keyboard-only users, screen readers) માટે જરૂરી છે, જેથી keyboard navigation predictable અને safe રહે.
+
+Nested traps — કેટલાક advanced use casesમાં એક trapની અંદર બીજું trap.pause / trap.activate કરવાનો feature મહત્વનો છે. 
+GitHub
++2
+focus-trap.github.io
++2
+
+આથી, જ્યારે UI માં overlay, modal, drawer, dialog હોય — તે સમયે focus trapping ઉપયોગી છે — જેથી user accidental tabbing દ્વારા background content ને interact ન કરી શકે.
+
+
+3. Setup & installation
+
+તમારી project માટે focus-trap કેવી રીતે રૂપરેખાંકિત કરશો — વિવિધ રીતે:
+
+(A) Using npm / module bundler (ESM / CommonJS)
+npm install focus-trap
+
+
+ફરી project માં:
+
+import { createFocusTrap } from 'focus-trap';
+
+
+અથવા CommonJS:
+
+const { createFocusTrap } = require('focus-trap');
+
+
+પછી:
+
+const trap = createFocusTrap(containerElement, options);
+// containerElement = DOM node (modal div, drawer div, etc.)
+// options = configuration object
+
+(B) UMD build via <script> tags (non-module environment)
+
+જો તમે સીધા HTML + script usage કરવો છો, તો:
+
+<script src="https://unpkg.com/tabbable/dist/index.umd.js"></script>
+<script src="https://unpkg.com/focus-trap@6/dist/focus-trap.umd.js"></script>
+
+
+ધ્યાન રાખો tabbable પહેલા લોડ કરવું — કારણ કે UMD build focus-trapનો dependency tabbable વિના બંધાયેલો નથી. 
+GitHub
++1
+
+focusTrap global variable ની રૂપરેખા બની શકે છે (UMD exposes a global)
+
+હવે તમે JavaScript માં window.focusTrap અથવા માત્ર focusTrap (global) નો ઉપયોગ કરી શકો છો.
+
+(C) Options / configuration
+
+જ્યારે createFocusTrap(container, options) કહેવામાં આવે છે, તમે નીચે configuration parameters આપી શકો છો:
+
+Option	Type	Default / Behavior	Description
+initialFocus	selector / element / function	Undefined => first tabbable element	Which element should receive focus when trap activates
+fallbackFocus	selector / element / function	(required if no tabbable)	If container has no tabbable nodes, fallbackFocus gets focus
+escapeDeactivates	boolean or function	true	Pressing Escape key deactivates trap (if true)
+clickOutsideDeactivates	boolean or function	false	If true, clicking outside will deactivate trap
+allowOutsideClick	boolean or function	false	Allows clicks outside without deactivating (focus not forced back)
+onActivate / onDeactivate, onPostActivate, etc.	functions	─	Callbacks before/after activation / deactivation
+preventScroll	boolean	false	Prevent focus() from causing scroll
+delayInitialFocus	boolean	true	Delay focusing initial element to next event loop
+checkCanFocusTrap / checkCanReturnFocus	functions returning Promise	─	For animations, delay before focusing / returning focus, etc.
+
+આ બધાં options documentation માં જોવા મળે છે. 
+GitHub
++2
+focus-trap.github.io
++2
+
+(D) Activation & deactivation
+trap.activate();
+// when done
+trap.deactivate();
+
+
+પછી deactivate થતાંوقت, focus પાછું original element પર જાએ (by default). તમે deactivate call માં override options આપી શકો (e.g. returnFocus: false). 
+GitHub
++2
+focus-trap.github.io
++2
+
+Trap can also be paused (i.e. temporarily suspended) and later unpaused:
+
+trap.pause();
+trap.unpause();
+
+
+એ trigger કરે focus trap to temporarily stop controlling focus (without full deactivation). Useful for nested traps or transitions. 
+focus-trap.github.io
++1
+
+
+4. Benefits / Pros & possible limitations / considerations
+✅ Benefits / Pros
+
+Better Accessibility (a11y)
+
+Keyboard users (Tab / Shift+Tab) experience predictable navigation.
+
+Screen readers & assistive tech users get better focus management.
+
+Prevents focus leaking to background content accidentally.
+
+Cleaner UX / UI Control
+
+Prevents user from interacting with background UI when modal/drawer is open.
+
+Ensures focus remains in intended area until user explicitly exits.
+
+Flexible & Configurable
+
+Many options to control behavior (escape, outside click, fallback, custom callbacks).
+
+Works with nested traps (pause/unpause). 
+focus-trap.github.io
++1
+
+Lightweight
+
+The library is small in size (minified UMD ~5–6 kB). 
+UNPKG
++1
+
+Vanilla JS, framework-agnostic. Use with plain JS, React, Vue, Angular, or any stack.
+
+⚠️ Limitations / Considerations / Edge Cases
+
+Dependency on tabbable
+
+The UMD build does not bundle tabbable. You must include tabbable separately. 
+GitHub
+
+If version mismatch / missing, things may break.
+
+No official mobile browser support guarantee
+
+The library is primarily tested on desktop browsers. Mobile behavior, especially with soft keyboards, may have quirks. 
+GitHub
+
+Browser quirks
+
+Safari by default may not tab through all elements unless user setting “Press Tab to highlight each item on a webpage” is enabled. That can break some expected behavior. 
+GitHub
+
+Using positive tabindex attributes can complicate behavior, especially in multi-container traps — positive tabindex is discouraged. 
+focus-trap.github.io
++1
+
+Focus-less containers / no tabbable elements
+
+If the container has no focusable elements, trap fails unless you supply fallbackFocus.
+
+If at runtime tabbable elements are removed (e.g. dynamic changes) and trap has no fallback, errors may occur. 
+GitHub
++1
+
+Transition / animation delays
+
+If modal opens with animation, focusing too early may cause unexpected scroll/jumps. You may need to delay focus until after animation, using checkCanFocusTrap or delayInitialFocus. 
+GitHub
++1
+
+Nested traps complexity
+
+If multiple traps are active, library handles a “stack” of traps: when a new trap activates, it auto-pauses previous ones; when deactivating, previous ones unpause. But this must be properly handled to avoid conflicts. 
+focus-trap.github.io
++2
+GitHub
++2
+
+Shadow DOM / Web Components
+
+If your UI uses Shadow DOM, using selector strings to identify elements inside shadow may fail (because document.querySelector() cannot see inside closed shadows). Use direct element references or provide getShadowRoot options. 
+focus-trap.github.io
++1
+
+7. FullExplanation in Gujarati (સારાંશ)
+
+focus-trap એ UI library છે જે focus (keyboard navigation) ને એક container (modal, dialog, drawer) ની અંદર પકડ્યું રાખે છે — જેથી user accidentally અથવા keyboard/tabbing દ્વારા background elements પર focus ન જઈ શકે.
+
+તે vanilla JavaScript છે, framework-free.
+
+UMD build (focus-trap.umd.js) તમને HTML-માં સીધા <script> usage માટે આપે છે — પણ UMD buildમાં tabbable dependency સાથમાં bundle નથી — એટલે tabbable પણ load કરવી પડે.
+
+Setup કરી શકાય છે npm-based projects અને plain HTML projects બંનેમાં.
+
+Usecases મુખ્યત્વે modal, dialog, overlay, side-drawer, menus — જે UI elements temporarily block behavior to the background.
+
+તેના options (initialFocus, fallbackFocus, escapeDeactivates, clickOutsideDeactivates, etc.) દ્વારા you can fine-tune behavior.
+
+लाभ (benefits) છે improved accessibility, better UX, controlled focus management.
+
+જો limitations/edge cases છે — mobile quirks, absent tabbable nodes, animation timing, nested traps, shadow DOM issues — તો તે ધ્યાનમાં લેવું પડે.
+
+6. How to “get it” (download / include) & setup summary
+
+Через npm / yarn: npm install focus-trap
+
+Через UMD (script tag): <script src="https://unpkg.com/tabbable/dist/index.umd.js"></script> + <script src="https://unpkg.com/focus-trap@6/dist/focus-trap.umd.js"></script>
+
+Ensure tabbable is included (before focus-trap in UMD setup).
+
+Use createFocusTrap(...) with config, then .activate() / .deactivate() as needed.
+
+Pass options for behavior (escape, outside click, initial focus, fallback, etc.).
+
+Handle nested traps if needed (pause/unpause).
+
+For animations / transitions, use delay options.
+  -->
+
+/* this code has many bugs and is incomplete. please fix and complete it */
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hybrid Demo — Accordion + FocusTrap + Animated Hamburger</title>
+  <!-- focus-trap CDN (optional) -->
+  <script src="https://unpkg.com/focus-trap@6/dist/focus-trap.umd.js" defer></script>
+
+  <style>
+    :root{
+      --sidebar-w: 280px;
+      --accent: #007bff;
+      --bg: #f4f6fb;
+      --surface: #fff;
+      --muted: #6b7280;
+      --overlay: rgba(0,0,0,0.45);
+      --dur: 260ms;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial, sans-serif;background:var(--bg);color:#111;}
+
+    /* GRID layout */
+    .layout {
+      display:grid;
+      grid-template-columns: 240px 1fr;
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      min-height:100vh;
+    }
+    header{grid-area:header;background:var(--surface);padding:10px 14px;border-bottom:1px solid #e6e9ee;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:120;}
+    header .left{display:flex;gap:12px;align-items:center;}
+    header h1{font-size:1rem;margin:0;}
+    main{grid-area:main;padding:18px;}
+    footer{grid-area:footer;padding:10px;background:var(--surface);text-align:center;border-top:1px solid #e6e9ee;}
+
+    /* SIDEBAR (desktop visible) */
+    aside.sidebar{
+      grid-area:sidebar;
+      background:#0f1724;
+      color:#fff;
+      padding:14px;
+      min-height: calc(100vh - 112px);
+      position:relative;
+      transition: transform var(--dur) ease;
+    }
+    aside .brand{font-weight:700;margin-bottom:12px}
+    aside nav a{display:block;color:rgba(255,255,255,0.9);padding:8px;border-radius:6px;text-decoration:none;margin-bottom:4px}
+    aside nav a:hover, aside nav a.active{background:rgba(255,255,255,0.04)}
+
+    /* Accordion submenu styles */
+    .submenu-toggle {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      width:100%;
+      background:transparent;
+      border:0;
+      color:inherit;
+      padding:8px;
+      text-align:left;
+      cursor:pointer;
+      border-radius:6px;
+    }
+    .submenu-panel {
+      max-height:0;
+      overflow:hidden;
+      transition: max-height 260ms ease, opacity 200ms ease;
+      opacity:0;
+      padding-left:8px;
+    }
+    .submenu-panel.open {
+      opacity:1;
+      max-height:300px; /* enough for items */
+    }
+    .submenu-panel a { display:block; padding:6px 8px; color:rgba(255,255,255,0.9); text-decoration:none; border-radius:6px; margin-bottom:4px; }
+    .submenu-toggle .chev { transition: transform var(--dur) ease; }
+    .submenu-toggle[aria-expanded="true"] .chev { transform: rotate(90deg); }
+
+    /* Hamburger (CSS-only animated to X) */
+    .btn-hamb {
+      width:44px; height:44px; border:0; background:transparent; cursor:pointer; display:none;
+      align-items:center; justify-content:center; padding:6px; border-radius:8px;
+    }
+    /* three lines */
+    .hamb {
+      width:22px;height:18px;position:relative;
+    }
+    .hamb span {
+      position:absolute; left:0; right:0; height:2px; background:var(--muted);
+      transition: transform var(--dur) ease, opacity var(--dur) ease, top var(--dur) ease;
+      border-radius:2px;
+    }
+    .hamb span.top { top:0; }
+    .hamb span.mid { top:8px; }
+    .hamb span.bot { top:16px; }
+
+    /* when expanded -> X */
+    .btn-hamb[aria-expanded="true"] .hamb span.top { top:8px; transform: rotate(45deg); background:var(--accent); }
+    .btn-hamb[aria-expanded="true"] .hamb span.bot { top:8px; transform: rotate(-45deg); background:var(--accent); }
+    .btn-hamb[aria-expanded="true"] .hamb span.mid { opacity:0; transform: scaleX(0); }
+
+    /* Overlay for mobile */
+    .overlay{ position:fixed; inset:0;background:var(--overlay);opacity:0;visibility:hidden; transition:opacity var(--dur) ease, visibility var(--dur) linear; z-index:98;}
+    .overlay.show{opacity:1;visibility:visible;}
+
+    /* Off-canvas sidebar (mobile) */
+    .sidebar-off {
+      position:fixed;
+      left:0; top:0; bottom:0;
+      width:var(--sidebar-w);
+      transform: translateX(-120%);
+      z-index:100;
+      transition: transform var(--dur) ease;
+      overflow:auto;
+    }
+    .sidebar-off.open { transform: translateX(0); }
+
+    /* hide close button on desktop (we show only mobile close inside) */
+    .close-mobile { display:none; }
+
+    /* Cards (flexbox inside main) */
+    .card-container { display:flex;gap:16px;flex-wrap:wrap; align-items:flex-start; }
+    .card { width:220px;background:var(--surface);border-radius:8px;padding:10px; box-shadow:0 6px 18px rgba(2,6,23,0.06); }
+
+    /* small screens adjustments */
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; grid-template-areas: "header" "main" "footer"; }
+      aside.sidebar { display:none; } /* hide desktop sidebar */
+      .btn-hamb { display:inline-flex } /* show hamburger */
+      .close-mobile { display:inline-flex; margin-left:auto; }
+    }
+
+    /* Accessibility focus styles */
+    a:focus, button:focus { outline: 3px solid rgba(0,123,255,0.3); outline-offset:2px; border-radius:6px; }
+  </style>
+</head>
+<body>
+
+<div class="layout" id="layout">
+  <header>
+    <div class="left">
+      <button id="btnHamb" class="btn-hamb" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle menu">
+        <span class="hamb" aria-hidden="true">
+          <span class="top"></span>
+          <span class="mid"></span>
+          <span class="bot"></span>
+        </span>
+      </button>
+      <h1>My Site</h1>
+    </div>
+
+    <div class="right">
+      <button id="themeBtn" aria-pressed="false" title="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <!-- DESKTOP SIDEBAR (visible on wide screens) -->
+  <aside class="sidebar" id="sidebarDesktop" aria-label="Primary">
+    <div class="brand">Brand Name</div>
+
+    <nav>
+      <a href="#" class="active">Dashboard</a>
+      <button class="submenu-toggle" aria-expanded="false" aria-controls="panel-1">Projects <span class="chev">▶</span></button>
+      <div id="panel-1" class="submenu-panel" aria-hidden="true">
+        <a href="#">Project A</a>
+        <a href="#">Project B</a>
+        <a href="#">Project C</a>
+      </div>
+
+      <button class="submenu-toggle" aria-expanded="false" aria-controls="panel-2">Team <span class="chev">▶</span></button>
+      <div id="panel-2" class="submenu-panel" aria-hidden="true">
+        <a href="#">Members</a>
+        <a href="#">Roles</a>
+      </div>
+
+      <a href="#">Settings</a>
+    </nav>
+  </aside>
+
+  <!-- OFF-CANVAS SIDEBAR (mobile) uses same markup for accessibility; we'll clone content -->
+  <aside id="sidebar" class="sidebar-off" aria-hidden="true" role="dialog" aria-label="Mobile menu">
+    <!-- Close + brand -->
+    <div style="display:flex;align-items:center;gap:8px;padding:12px;border-bottom:1px solid rgba(255,255,255,0.04);background:#071022;color:#fff;">
+      <div style="font-weight:700">Brand Name</div>
+      <button id="btnClose" class="close-mobile" aria-label="Close menu">✕</button>
+    </div>
+
+    <div style="padding:12px;">
+      <nav id="mobileNav">
+        <!-- content will be cloned from desktop nav for DRY -->
+      </nav>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay" tabindex="-1" aria-hidden="true"></div>
+
+  <main>
+    <h2>Cards area (Flexbox)</h2>
+    <div class="card-container" id="cards">
+      <div class="card"><strong>Card 1</strong><p>Example</p></div>
+      <div class="card"><strong>Card 2</strong><p>Example</p></div>
+      <div class="card"><strong>Card 3</strong><p>Example</p></div>
+      <div class="card"><strong>Card 4</strong><p>Example</p></div>
+    </div>
+  </main>
+
+  <footer>© 2025 Demo</footer>
+</div>
+
+<script>
+/* ----------------------
+  JS: accordion, hamburger, focus-trap usage + fallback
+   - provides A (submenu accordion)
+   - provides B (focus-trap library usage with fallback to vanilla trap)
+   - provides C (hamburger animated X handled by CSS + aria-expanded)
+   - integration notes in comments show how to integrate into any layout
+------------------------*/
+
+const btnHamb = document.getElementById('btnHamb');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+const btnClose = document.getElementById('btnClose');
+const desktopNav = document.querySelector('aside.sidebar nav');
+const mobileNav = document.getElementById('mobileNav');
+
+// 1) clone desktop nav into mobile nav for DRY (so submenu markup same)
+mobileNav.innerHTML = desktopNav.innerHTML;
+
+// 2) Accordion logic (works for both desktop and mobile because we cloned)
+function setupAccordions(root) {
+  const toggles = root.querySelectorAll('.submenu-toggle');
+  toggles.forEach(btn => {
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    // ensure aria states consistent
+    btn.setAttribute('aria-expanded', 'false');
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+
+    // toggle on click
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      panel.setAttribute('aria-hidden', String(expanded));
+      panel.classList.toggle('open', !expanded);
+    });
+
+    // keyboard support: Enter / Space toggles
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        btn.click();
+      }
+    });
+  });
+}
+setupAccordions(document); // setup for desktop; cloned content already has panel ids so mobile will work too after clone
+
+// 3) Focus trap: try using focus-trap library if available, otherwise fallback to simple trap
+let focusTrapInstance = null;
+function activateFocusTrap(container) {
+  // try library (from CDN)
+  if (window.createFocusTrap) {
+    focusTrapInstance = window.createFocusTrap(container, {
+      fallbackFocus: container,
+      allowOutsideClick: true, // overlay click will close
+      escapeDeactivates: false // we'll handle Esc globally
+    });
+    focusTrapInstance.activate();
+  } else {
+    // fallback: simple keyboard trap
+    container.dataset.fallbackTrap = "true";
+    const focusables = getFocusable(container);
+    if (focusables.length) focusables[0].focus();
+    document.addEventListener('keydown', fallbackKeyHandler);
+  }
+}
+function deactivateFocusTrap() {
+  if (focusTrapInstance) {
+    focusTrapInstance.deactivate();
+    focusTrapInstance = null;
+  } else {
+    document.removeEventListener('keydown', fallbackKeyHandler);
+  }
+}
+
+// helper to collect focusable items
+function getFocusable(el) {
+  return Array.from(el.querySelectorAll('a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])'))
+    .filter(node => !node.disabled && node.offsetParent !== null);
+}
+
+// fallback trap key handler
+function fallbackKeyHandler(e) {
+  if (e.key === 'Escape') { closeSidebar(); return; }
+  if (e.key !== 'Tab') return;
+  const container = sidebar;
+  const focusables = getFocusable(container);
+  if (!focusables.length) return;
+  const first = focusables[0], last = focusables[focusables.length - 1];
+  if (e.shiftKey) {
+    if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+  } else {
+    if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+}
+
+// 4) Open / Close sidebar functions
+function openSidebar() {
+  sidebar.classList.add('open');
+  sidebar.classList.add('sidebar-off','open'); // ensure off-canvas class used
+  overlay.classList.add('show');
+  sidebar.setAttribute('aria-hidden','false');
+  btnHamb.setAttribute('aria-expanded','true');
+  document.body.classList.add('no-scroll');
+  // activate focus trap
+  activateFocusTrap(sidebar);
+}
+function closeSidebar() {
+  sidebar.classList.remove('open');
+  sidebar.classList.remove('sidebar-off','open');
+  overlay.classList.remove('show');
+  sidebar.setAttribute('aria-hidden','true');
+  btnHamb.setAttribute('aria-expanded','false');
+  document.body.classList.remove('no-scroll');
+  // deactivate focus trap
+  deactivateFocusTrap();
+  // return focus to hamburger for accessibility
+  btnHamb.focus();
+}
+
+// 5) events
+btnHamb.addEventListener('click', () => {
+  const expanded = btnHamb.getAttribute('aria-expanded') === 'true';
+  if (expanded) closeSidebar(); else openSidebar();
+});
+btnClose.addEventListener('click', closeSidebar);
+overlay.addEventListener('click', closeSidebar);
+
+// Esc key closes sidebar
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+    closeSidebar();
+  }
+});
+
+// When viewport resizes to desktop, ensure mobile off-canvas state removed
+window.addEventListener('resize', () => {
+  if (window.innerWidth >= 821) {
+    // show desktop sidebar (we hide .sidebar-off on desktop via CSS)
+    sidebar.classList.remove('open');
+    overlay.classList.remove('show');
+    btnHamb.setAttribute('aria-expanded','false');
+    deactivateFocusTrap();
+  }
+});
+
+/* 6) Optional: keyboard shortcut "m" toggles menu on mobile */
+window.addEventListener('keydown', (e) => {
+  if (e.key.toLowerCase() === 'm' && window.innerWidth <= 820) {
+    const exp = btnHamb.getAttribute('aria-expanded') === 'true';
+    if (exp) closeSidebar(); else openSidebar();
+  }
+});
+
+/* 7) Theme toggle quick demo */
+const themeBtn = document.getElementById('themeBtn');
+themeBtn?.addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (dark) { document.documentElement.removeAttribute('data-theme'); themeBtn.setAttribute('aria-pressed','false'); localStorage.setItem('theme','light'); }
+  else { document.documentElement.setAttribute('data-theme','dark'); themeBtn.setAttribute('aria-pressed','true'); localStorage.setItem('theme','dark'); }
+});
+if (localStorage.getItem('theme') === 'dark') { document.documentElement.setAttribute('data-theme','dark'); themeBtn.setAttribute('aria-pressed','true'); }
+</script>
+</body>
+</html>

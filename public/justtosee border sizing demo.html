@@ -1,0 +1,157 @@
+<!-- હા ચોક્કસ ✅ — હું તમને box-sizing નો ડેમો સાથે ગુજરાતી સમજણ આપું છું.
+box-sizing એ CSS property છે જે નક્કી કરે છે કે width/height કેવી રીતે ગણાય.
+
+
+બે મુખ્ય પ્રકાર:
+
+content-box (default)
+👉 width/height માત્ર content માટે ગણાય છે.
+Padding + Border અલગથી ઉમેરાય છે.
+એટલે box મોટો થાય છે.
+
+border-box
+👉 width/height માં content + padding + border બધી ગણાય છે.
+એટલે box એકસરખો રહે છે (padding ઉમેરો તો content shrink થાય છે).
+
+ઉદાહરણ:
+.box1 {
+box-sizing: content-box; /* default */
+width: 200px;
+padding: 20px;
+border: 5px solid black;
+}
+.box2 {
+box-sizing: border-box;
+width: 200px;
+padding: 20px;
+border: 5px solid black;
+}
+.box1 નો total width = 200 + 20*2 + 5*2 = 250px
+.box2 નો total width = 200px જ રહે છે.
+box-sizing:border-box વધુ ઉપયોગી છે કારણ કે તે layout ને વધુ predictable બનાવે છે.
+તમે જ્યારે padding/border ઉમેરો છો, ત્યારે box ની total size change નથી થતી.
+આ property ને global રીતે apply કરવા માટે તમે universal selector નો ઉપયોગ કરી શકો છો:
+* { box-sizing: border-box; }
+
+પ્રોફેશનલ ટિપ:
+સામાન્ય રીતે modern CSSમાં બધે box-sizing: border-box; set કરવું recommended છે.
+* {
+box-sizing: border-box;
+}
+આથી layout predictable અને responsive બનશે.
+
+સમજણ:
+
+ઉપરના ડેમોમાં બંને બોક્સને 200px width આપેલી છે.
+
+content-box વાળો બોક્સ મોટો દેખાશે કારણ કે તેમાં padding + border ઉમેરાઈ ગઈ છે.
+
+border-box વાળો બોક્સ exact 200px રહેશે, કારણ કે padding અને border widthની અંદર જ એડજસ્ટ થશે. -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Box-sizing Demo</title>
+    <style>
+        * {
+            font-family: Arial, sans-serif;
+        }
+
+        /* Global Rule સાથે: જ્યારે તમે global level પર લખો છો: ત્યારે બધા elements (div, p, h1, nav, section, વગેરે) પર border-box લાગુ પડી જાય છે. એટલે પછી .border-box extra class લખવાની જરૂર નથી. સ્થિતિ જરૂર છે કે નહીં * {
+            box-sizing: border-box;
+        }
+
+        નથી લખ્યું .content-box અને .border-box classes useful છે * {
+            box-sizing: border-box;
+        }
+
+        લખ્યું .border-box classની જરૂર નથી,
+        બધે auto લાગશે 🟢 આ line બધા elements માટે box-sizing fix કરે છે શું કરે છે? * એટલે સૌ બધા elements (global selector) box-sizing: border-box;
+
+        એટલે width/height padding અને border સહિત ગણાશે → layout predictable રહેશે ક્યાં use કરવું? આ line સામાન્ય રીતે તમારા CSS ના ટોચે (top) મુકાય છે. એટલે આખા પેજ પર એ global effect લાગુ થશે.
+         */
+        * {
+            box-sizing: border-box;
+        }
+
+
+        /* Global Rule સાથે: * {
+            box-sizing: border-box;
+        }
+
+
+        🔹 હવે આખી સાઇટ પર બધું border-box રહેશે 🔹 એટલે .border-box classની જરૂર નથી 🔹 ફક્ત rare case માં જો તમને content-box જોઈએ તો તમે override કરી શકો: .special-box {
+            box-sizing: content-box;
+            ->this override global rule
+        } */
+
+
+        /*   Global Reset  90% projects માં શરૂઆતમાં જ આ લખી દેવામાં આવે છે:
+      
+                *,
+                *::before,
+                *::after {
+                  box-sizing: border-box;
+                }
+            (માટે કે pseudo-elements પણ border-box થાય) */
+
+        .container {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+
+        .box {
+            width: 200px;
+            height: 100px;
+            padding: 20px;
+            border: 5px solid black;
+            background-color: lightblue;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            overflow: auto;
+            /* long text માટે scrollbar આવે */
+        }
+
+        .content-box {
+            box-sizing: content-box;
+            /* ડિફૉલ્ટ વર્તન */
+        }
+
+        .border-box {
+            box-sizing: border-box;
+            /* Fix width+height */
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Box-sizing ડેમો</h1>
+    <p><b>ડાબી બાજુ:</b> content-box → width/height માં padding & border ઉમેરાય છે.</p>
+    <p><b>જમણી બાજુ:</b> border-box → width/height ફિક્સ રહે છે.</p>
+
+    <div class="container">
+        <div class="box content-box">
+            Content-box<br>
+            (width = 200px)
+        </div>
+        <div class="box border-box">
+            Border-box<br>
+            (width = 200px)
+        </div>
+        <div class="box">આ box exact 200px wide રહેશે (padding & border છતાં) Global rule સાથે - here apply global rules
+        </div>
+        <!--/* Global rule સાથે - here apply global rules  */-->
+    </div>
+
+</body>
+
+</html>

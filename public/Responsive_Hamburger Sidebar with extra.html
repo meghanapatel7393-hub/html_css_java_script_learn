@@ -1,0 +1,586 @@
+<!-- 
+
+Hamburger Menu શું છે?
+
+Hamburger Menu એ એક પ્રકારનું Navigation Menu છે, જે Mobile Apps અથવા Websites માં વપરાય છે.
+
+તેને ☰ (ત્રણ આડી લાઇનનું આઈકન) થી દર્શાવવામાં આવે છે.
+
+આ આઈકન પર ક્લિક કરવાથી/ટૅપ કરવાથી બાજુમાંથી (left / right side) અથવા ઉપરથી Menu ખુલશે, જેમાં વિવિધ Navigation Options (જેમ કે: Home, Profile, Settings, Logout વગેરે) હોય છે.
+
+એનું નામ Hamburger કેમ?
+
+આ આઈકન (☰) દેખાવમાં Hamburger (પાવમાં 3 સ્તર — ઉપરનો પાવ, કટલેટ, નીચેનો પાવ) જેવી લાગે છે. એટલે તેને Hamburger Icon કહેવાયું છે.
+
+
+Features (વિશેષતાઓ):
+
+Space Saving (જગ્યા બચાવવું):
+
+Screen પર Navigation Options સીધા બતાવવાને બદલે, તે છુપાયેલા રહે છે.
+
+જ્યારે જરૂર પડે ત્યારે જ Hamburger Icon દબાવીને Menu ખોલી શકાય છે.
+
+Minimal UI:
+
+App અથવા Website ને Clean અને Simple દેખાવ આપે છે.
+
+Easy Navigation:
+
+વપરાશકર્તા સરળતાથી બધા Main Sections ને Access કરી શકે છે.
+
+Responsive Design:
+
+ખાસ કરીને Mobile Devices માટે બહુ ઉપયોગી છે, કારણ કે નાની Screen પર જગ્યા ઓછું હોય છે.
+
+Customizable:
+
+Hamburger Menu vertical / horizontal slide માં ખોલી શકાય છે.
+
+તેમાં Icons, Text, Profile Picture વગેરે ઉમેરવામાં આવે છે.
+
+
+
+Use (ઉપયોગ):
+
+Mobile Applications (Android/iOS) માં Primary Navigation માટે.
+
+Websites ના Responsive Design માં (જ્યારે Desktop પર Full Menu દેખાય, પણ Mobile પર Hamburger Menu રૂપે છુપાય જાય).
+
+Large Apps/Systems માં, જ્યાં ઘણા Options/Modules હોવા છતાં UI Clean રાખવું હોય.
+
+👉 સરળ ભાષામાં કહીએ તો: Hamburger Menu એ Mobile Friendly Navigation System છે, જે UI ને Clean રાખે છે અને User ને બધા Important Options સુધી સરળ રીતે પહોંચાડે છે.
+
+
+હવે વિગતવાર (Gujarati) — શું છે અને કેવી રીતે કામ કરે છે
+1) મુખ્ય ફીચર્સ (આપણે શું ઉમેરી છે)
+
+Responsive Grid layout: desktop પર sidebar + main; mobile પર single column.
+
+Off-canvas Hamburger Sidebar (mobile): બટન દબાવતાં sidebar slide-in થાય છે.
+
+Overlay: sidebar ખુલતાં પાછળના content પર dim overlay આવે છે; overlay પર ક્લિક sidebar બંધ કરે છે.
+
+Accessible ARIA attributes: hamburger પર aria-expanded, sidebar પર role="navigation", overlay પર aria-hidden — screen readers ને મદદ કરે છે.
+
+Focus trap: sidebar ખુલતા Tab કી focus sidebarની અંદરના elements વચ્ચે સર્ક્યુલેટ કરે છે (keyboard accessibility).
+
+Close on Escape: Esc કી દબાવતા sidebar બંધ થાય છે.
+
+Body scroll lock: sidebar open થાય ત્યારે body.sidebar-open થી page scroll ને રોકી મુક્યું છે.
+
+Theme toggle (light/dark) સાથે localStorage માં save થતું રહે છે.
+
+Small UX touches: hamburger transforms to X, internal close button on mobile, menu links auto-close on selection (mobile).
+
+
+
+
+2) કેમ કામ કરે છે — સરળ ભાષામાં (બાળકની સમજ)
+
+desktop પર sidebar Grid માં છે અને 항상 દેખાય છે.
+
+mobile પર sidebar default માં left તરફ છુપાયેલી છે (transform: translateX(-110%)).
+
+જ્યારે તમે hamburger બટન ક્લિક કરો છો:
+
+Sidebar પર .open class ઉમેરાય છે → CSS transform translateX(0)થી તે માંથી right તરફ slide થઇ આવે છે.
+
+Overlay visible થાય છે (પાછળનો ભાગ ધુમાડો થાય છે).
+
+Focus move થાય છે sidebar ના પ્રથમ control પર અને Tab-key trapping ચાલુ થાય છે.
+
+તમે overlay પર ક્લિક કરી શકો અથવા Esc દબાવો — sidebar બંધ થાય છે અને focus ફરી hamburger પર આવે છે.
+
+
+
+3) Accessibility નોંધપાત્ર બાબતો
+
+aria-expanded સૂચવે છે menu open છે કે closed.
+
+Focus trap અને Esc close screen-reader અને keyboard-only users માટે જરૂરી છે.
+
+aria-hidden overlay નો state screen-readers માટે બતાવે છે.
+
+Close button sidebar માં mobile users માટે visible છે (touch users માટે સગવડ).
+
+
+4) કેવી રીતે કસ્ટમાઇઝ કરશો (ફક્ત થોડા ઉદાહરણ)
+
+sidebar ની width બદલવા માટે CSS variable --sidebar-width ને edit કરો.
+
+transition time બદલવા માટે --transition variable એડજસ્ટ કરો.
+
+link list બદલવી હોય તો <aside nav> માં નવું <a> ઉમેરો.
+
+જો તમારે sidebar overlay ને થોડી વધુ opaque બનાવવી હોય તો --overlay-rgba edit કરો.
+
+If you want the sidebar to be initially closed on desktop too, remove grid column on desktop and always use off-canvas (but then adjust header hamburger visibility).
+
+
+5) ટુકડા-ટુકડા રીતે કઈ કોડ લાઇન ખાસ છે (Quick map)
+
+@media (max-width:768px) — mobile behavior control.
+
+aside.sidebar.open { transform: translateX(0); } — slide-in show.
+
+body.sidebar-open { overflow:hidden; } — prevent background scroll.
+
+JS openSidebar() / closeSidebar() — open/close logic + focus handling.
+
+document.addEventListener('keydown', handleKeydown) — focus trap + Esc handling.
+
+6) Test list — નાના tests કરવા (developer steps)
+
+Desktop browser ખોલો — sidebar always visible, hamburger hidden.
+
+Resize browser to mobile width (<768px) — hamburger visible, sidebar hidden.
+
+Click hamburger — sidebar slide-in AND overlay appears AND first focusable inside sidebar gets focus.
+
+Press Tab repeatedly — focus cycles inside sidebar (no escape to page behind).
+
+Press Escape — sidebar closes and focus returns to hamburger.
+
+Click overlay — sidebar closes.
+
+Click a nav link (mobile) — sidebar auto-closes (as coded).
+
+Toggle theme button — theme changes and persisted in localStorage.
+
+
+7) Extra features you can add આગળ:
+
+Submenu collapse/expand inside sidebar (accordion) — for nested nav.
+
+Focus trap improvement: implement more robust focus handling or use library (focus-trap).
+
+Slide-in animation timing / easing change.
+
+ARIA live regions to announce open/close to assistive tech.
+
+Persist last open state in localStorage (if you want sidebar opened by default on mobile).
+
+Search results within sidebar (wire to API).
+
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Responsive Hybrid Layout with Hamburger Sidebar</title>
+  <style>
+    :root{
+      /* theme variables */
+      --bg:#f4f4f4; --surface:#fff; --accent:#007bff; --muted:#666;
+      --sidebar-bg:#2b2f36; --sidebar-color:#fff;
+      --overlay-rgba: rgba(0,0,0,0.4);
+      --sidebar-width: 280px;
+      --transition: 300ms cubic-bezier(.2,.8,.2,1);
+    }
+    /* dark theme (toggle by setting data-theme="dark" on html) */
+    html[data-theme="dark"] {
+      --bg:#0f1720; --surface:#0b1220; --accent:#2dd4bf; --muted:#9aa3af;
+      --sidebar-bg:#071024; --sidebar-color:#dff3ee;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, Arial, sans-serif;
+      background:var(--bg);
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* ========== GRID LAYOUT ========== */
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr; /* sidebar + main */
+      grid-template-rows: 64px 1fr 56px; /* header + content + footer */
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      min-height:100vh;
+      transition: background var(--transition);
+    }
+
+    header{
+      grid-area: header;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:0 16px;
+      background:var(--surface);
+      border-bottom:1px solid rgba(0,0,0,0.06);
+      position:sticky;
+      top:0;
+      z-index:60;
+    }
+    header .left { display:flex; align-items:center; gap:12px; }
+    header h1 { margin:0; font-size:1.05rem; }
+
+    /* hamburger button */
+    .btn-hamburger{
+      display:none; /* visible on mobile only */
+      width:44px; height:44px;
+      background:transparent;
+      border:0;
+      cursor:pointer;
+      padding:6px;
+      border-radius:8px;
+    }
+    .hamburger-inner, .hamburger-inner::before, .hamburger-inner::after {
+      display:block;
+      background:var(--muted);
+      height:2px;
+      border-radius:2px;
+      transition: transform var(--transition), opacity var(--transition), background var(--transition);
+      width:22px;
+      position:relative;
+    }
+    .hamburger-inner::before, .hamburger-inner::after {
+      content:"";
+      position:absolute;
+      left:0;
+    }
+    .hamburger-inner::before { top:-7px; }
+    .hamburger-inner::after { top:7px; }
+
+    /* when open -> transform to X */
+    .btn-hamburger[aria-expanded="true"] .hamburger-inner {
+      background:transparent;
+    }
+    .btn-hamburger[aria-expanded="true"] .hamburger-inner::before {
+      transform: translateY(7px) rotate(45deg);
+      background:var(--accent);
+    }
+    .btn-hamburger[aria-expanded="true"] .hamburger-inner::after {
+      transform: translateY(-7px) rotate(-45deg);
+      background:var(--accent);
+    }
+
+    /* theme toggle */
+    .btn-theme {
+      background:transparent; border:0; cursor:pointer; padding:8px; border-radius:8px;
+    }
+
+    
+    /* ========== SIDEBAR ========== */
+    aside.sidebar {
+      grid-area: sidebar;
+      background:var(--sidebar-bg);
+      color:var(--sidebar-color);
+      padding:20px;
+      border-right:1px solid rgba(255,255,255,0.04);
+      transition: transform var(--transition);
+      /* desktop: visible by default */
+      position:relative;
+      z-index:50;
+    }
+
+    aside .brand { font-weight:700; margin-bottom:18px; letter-spacing:0.2px; }
+    aside nav a {
+      display:block;
+      color:var(--sidebar-color);
+      text-decoration:none;
+      padding:10px 12px;
+      border-radius:8px;
+      margin-bottom:6px;
+    }
+    aside nav a:hover, aside nav a.active {
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* ========== MAIN ========== */
+    main {
+      grid-area: main;
+      padding:20px;
+      overflow:auto;
+    }
+
+    /* cards inside main use flexbox */
+    .card-container {
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+    .card {
+      background:var(--surface);
+      padding:14px;
+      border-radius:10px;
+      box-shadow:0 6px 18px rgba(2,6,23,0.06);
+      width:220px;
+    }
+
+    footer {
+      grid-area: footer;
+      background:var(--surface);
+      border-top:1px solid rgba(0,0,0,0.06);
+      padding:12px 16px;
+      text-align:center;
+    }
+
+    /* ========== OFF-CANVAS BEHAVIOR FOR MOBILE ========== */
+    /* overlay */
+    .overlay {
+      position:fixed;
+      inset:0;
+      background:var(--overlay-rgba);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity var(--transition);
+      z-index:45;
+    }
+    .overlay.visible { opacity:1; pointer-events:auto; }
+
+    /* mobile styles */
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "header"
+          "main"
+          "footer";
+      }
+
+      /* hide desktop sidebar (it will be off-canvas) */
+      aside.sidebar {
+        position:fixed;
+        left:0;
+        top:0;
+        height:100vh;
+        width:var(--sidebar-width);
+        transform: translateX(-110%); /* hidden left */
+        box-shadow: 6px 0 30px rgba(0,0,0,0.35);
+        border-right: none;
+      }
+      aside.sidebar.open {
+        transform: translateX(0);
+      }
+
+      /* show hamburger in header on mobile */
+      .btn-hamburger { display:inline-flex; align-items:center; justify-content:center; }
+
+      /* when sidebar open, lock body scroll */
+      body.sidebar-open { overflow:hidden; touch-action:none; }
+
+      /* add padding-top to main so header doesn't overlay content */
+      main { padding:16px; }
+    }
+
+    /* small helper */
+    .sr-only {
+      position:absolute!important; width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+    }
+
+    /* utility */
+    .btn { padding:8px 10px; border-radius:8px; border:0; cursor:pointer }
+  </style>
+</head>
+<body>
+
+  <div class="layout" id="siteLayout">
+    <header>
+      <div class="left">
+        <!-- hamburger toggles sidebar on mobile -->
+        <button class="btn-hamburger" aria-controls="sidebar" aria-expanded="false" id="btnHamburger" title="Open menu">
+          <span class="hamburger-inner" aria-hidden="true"></span>
+          <span class="sr-only">Toggle menu</span>
+        </button>
+
+        <h1>My Website</h1>
+      </div>
+
+      <div class="right">
+        <!-- theme toggle -->
+        <button id="btnTheme" class="btn-theme" aria-pressed="false" title="Toggle theme">🌓</button>
+      </div>
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar" role="navigation" aria-label="Main navigation">
+      <!-- Close button visible on mobile inside sidebar -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div class="brand">Brand</div>
+        <button id="btnCloseSidebar" class="btn" aria-label="Close menu" style="display:none">✕</button>
+      </div>
+
+      <div>
+        <input id="searchInput" type="search" placeholder="Search..." style="width:100%; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); margin-bottom:12px;">
+      </div>
+
+      <nav>
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">Projects</a>
+        <a href="#">Team</a>
+        <a href="#">Settings</a>
+        <a href="#">Help</a>
+      </nav>
+
+      <hr style="margin:12px 0; border-color: rgba(255,255,255,0.03)">
+
+      <div style="font-size:0.95rem; color:rgba(255,255,255,0.7)">
+        <p style="margin:6px 0">Logged in as <strong>Bhavesh</strong></p>
+        <button id="btnLogout" class="btn" style="background:rgba(255,255,255,0.05); color:var(--sidebar-color)">Logout</button>
+      </div>
+    </aside>
+
+    <!-- overlay -->
+    <div id="overlay" class="overlay" tabindex="-1" aria-hidden="true"></div>
+
+    <main>
+      <h2>Cards (Flexbox inside Grid)</h2>
+      <div class="card-container" id="cards">
+        <!-- sample cards -->
+        <div class="card">Card 1</div>
+        <div class="card">Card 2</div>
+        <div class="card">Card 3</div>
+        <div class="card">Card 4</div>
+        <div class="card">Card 5</div>
+      </div>
+    </main>
+
+    <footer>© 2025 My Website</footer>
+  </div>
+
+  <script>
+    // ====== Elements ======
+    const btnHamburger = document.getElementById('btnHamburger');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const btnCloseSidebar = document.getElementById('btnCloseSidebar');
+    const btnTheme = document.getElementById('btnTheme');
+
+    // helper: get all focusable elements inside an element
+    function getFocusable(container) {
+      return Array.from(container.querySelectorAll('a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])'))
+        .filter(el => !el.disabled && el.offsetParent !== null);
+    }
+
+    // ====== Open / Close sidebar ======
+    function openSidebar() {
+      sidebar.classList.add('open');
+      overlay.classList.add('visible');
+      btnHamburger.setAttribute('aria-expanded', 'true');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('sidebar-open');
+      // show internal close btn on mobile
+      btnCloseSidebar.style.display = 'inline-block';
+
+      // Accessibility: trap focus inside sidebar
+      const focusables = getFocusable(sidebar);
+      if (focusables.length) focusables[0].focus();
+
+      // add keydown listener for focus trap
+      document.addEventListener('keydown', handleKeydown);
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('visible');
+      btnHamburger.setAttribute('aria-expanded', 'false');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('sidebar-open');
+      btnCloseSidebar.style.display = 'none';
+
+      // return focus to hamburger button
+      btnHamburger.focus();
+
+      document.removeEventListener('keydown', handleKeydown);
+    }
+
+    function toggleSidebar() {
+      const isOpen = sidebar.classList.contains('open');
+      if (isOpen) closeSidebar(); else openSidebar();
+    }
+
+    // ====== Focus trap & Esc handling ======
+    function handleKeydown(e) {
+      if (e.key === 'Escape') { // close on escape
+        closeSidebar();
+        return;
+      }
+
+      if (e.key === 'Tab') {
+        const focusables = getFocusable(sidebar);
+        if (!focusables.length) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (e.shiftKey) { // shift+tab
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else { // tab
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    }
+
+    // ====== overlay / click handlers ======
+    btnHamburger.addEventListener('click', toggleSidebar);
+    overlay.addEventListener('click', closeSidebar);
+    btnCloseSidebar.addEventListener('click', closeSidebar);
+
+    // close sidebar when resizing to desktop (so it doesn't remain off-canvas)
+    window.addEventListener('resize', () => {
+      if (window.matchMedia('(min-width:769px)').matches) {
+        // ensure sidebar visible on desktop and remove "open" flags
+        sidebar.classList.remove('open');
+        overlay.classList.remove('visible');
+        btnCloseSidebar.style.display = 'none';
+        document.body.classList.remove('sidebar-open');
+        btnHamburger.setAttribute('aria-expanded','false');
+      }
+    });
+
+    // ====== theme toggle (light/dark) ======
+    function setTheme(dark) {
+      if (dark) {
+        document.documentElement.setAttribute('data-theme','dark');
+        btnTheme.setAttribute('aria-pressed','true');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        btnTheme.setAttribute('aria-pressed','false');
+      }
+    }
+    // load saved theme from localStorage
+    if (localStorage.getItem('theme') === 'dark') setTheme(true);
+
+    btnTheme.addEventListener('click', () => {
+      const dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+      setTheme(dark);
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    });
+
+    // keyboard shortcut: press "m" to toggle menu (for demo)
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'm' && window.matchMedia('(max-width:768px)').matches) {
+        toggleSidebar();
+      }
+    });
+
+    // small enhancement: mark active links on click
+    document.querySelectorAll('aside nav a').forEach(a => {
+      a.addEventListener('click', (ev) => {
+        document.querySelectorAll('aside nav a').forEach(x => x.classList.remove('active'));
+        a.classList.add('active');
+        // close sidebar on mobile after selecting
+        if (window.matchMedia('(max-width:768px)').matches) closeSidebar();
+      });
+    });
+  </script>
+</body>
+</html>

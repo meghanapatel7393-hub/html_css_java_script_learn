@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animation Example</title>
+    <style>
+        /* button & Box demo is for transition -🎯 Output → Button hover કરતાં રંગ smoothly બદલાય છે (અચાનક નહીં). */
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            transition: background-color 0.5s ease;
+        }
+
+        button:hover {
+            background-color: #2e7d32;
+        }
+
+        /* 🎯 Output → Hover કરતાં box નો size અને રંગ બંને smoothly બદલાય. */
+        .box {
+            width: 100px;
+            height: 100px;
+            background-color: coral;
+            transition: width 0.5s, background-color 0.5s;
+        }
+
+        .box:hover {
+            width: 200px;
+            background-color: teal;
+        }
+
+        /* Circle demo is for animatioms - 🎯 Output → Circle left થી right જાય છે, રંગ બદલાય છે, પછી પાછું આવે છે.*/
+        .circle {
+            width: 100px;
+            height: 100px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            position: relative;
+            animation: moveBall 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes moveBall {
+            0% {
+                left: 0;
+                background-color: #4CAF50;
+            }
+
+            50% {
+                background-color: #ff9800;
+            }
+
+            100% {
+                left: 300px;
+                background-color: #f44336;
+            }
+        }
+
+        /* Example (Hover Animation Combine): - Output → Hover કરતાં card થોડું મોટું અને tilt થાય છે. */
+        .card {
+            width: 150px;
+            height: 150px;
+            background: lightblue;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+    </style>
+</head>
+
+<body>
+    <button>button</button>
+    <div class="box">box</div>
+    <div class="card">card</div>
+    <div class="circle"></div>
+
+    <p>1. CSS Transitions
+        <br>
+        Transition એ એવી property છે જે hover, focus, click જેવા events પર smooth visual change આપે છે.
+        <br>
+        SYNTAX : transition: property duration timing-function delay;
+        <br>
+    </p>
+
+    <p>Animation માં તમે movement અથવા gradual changes define કરી શકો છો.
+        <br>
+        SYNTAX : @keyframes animationName {
+        from { property: value; }
+        to { property: value; }
+        }
+        <br>OR<br>
+        @keyframes animationName {
+        0% { property: value; }
+        50% { property: value; }
+        100% { property: value; }
+        }
+        <br>
+        <br>
+        <strong>⚙️ Animation Properties:</strong>
+        <br>
+        | Property | Description |
+        <br>
+        <br>
+        | --------------------------- | --------------------------------------- |
+        <br>
+        <br>| `animation-name` | Keyframe name |
+        <br>| `animation-duration` | કેટલો સમય ચાલશે |
+        <br>| `animation-delay` | ક્યારે શરૂ થશે |
+        <br>| `animation-iteration-count` | કેટલા વખત ચાલશે (`infinite` પણ આપી શકો) |
+        <br>| `animation-direction` | `normal`, `reverse`, `alternate` |
+        <br>| `animation-timing-function` | `ease`, `linear`, `ease-in-out` |
+
+        <br>
+    </p>
+
+</body>
+
+</html>
